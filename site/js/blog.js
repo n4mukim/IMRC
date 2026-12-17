@@ -517,7 +517,7 @@
         return (rid === null ? api.setDisplay(postId, p) : Promise.resolve()).then(function () { return rid; });
       }).then(function (rid) {
         dirty = false; stamp('Saved · ' + nowTime());
-        if (rid === null) say('Your changes are live.', 'ok'); else { revId = rid; say('Your edit was sent to a reviewer. The live post stays as it is until it is approved.', 'ok'); }
+        if (rid === null) { say('Your changes are live. Opening the post as visitors see it…', 'ok'); if (p.slug) setTimeout(function () { location.href = '/blog/post/?slug=' + encodeURIComponent(p.slug); }, 1200); } else { revId = rid; say('Your edit was sent to a reviewer. The live post stays as it is until it is approved.', 'ok'); }
       }).catch(function (err) { say('Could not save: ' + friendly(err), 'info'); }).finally(function () { busy(false); });
     }
     function primarySave() { if (mode === 'published') saveEdit(); else saveDraft(false).then(function () { say('Draft saved. Find it in your drafts any time.', 'ok'); }).catch(function () {}); }
