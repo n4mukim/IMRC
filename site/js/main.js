@@ -171,13 +171,13 @@
       var hp = form.querySelector(".hp input"); if (hp && hp.value) return;
       var firstBad = null;
       form.querySelectorAll(".field").forEach(function (f) { if (!check(f) && !firstBad) firstBad = f; });
-      if (firstBad) { show(S.fix, "info"); firstBad.querySelector("input,select,textarea").focus(); return; }
+      if (firstBad) { show(S.fix, "warn"); firstBad.querySelector("input,select,textarea").focus(); return; }
       var action = form.getAttribute("data-endpoint");
       if (!action) { show(S.notConnected, "info"); return; }
       // Connect a Canada-hosted form service here; send over HTTPS only and keep nothing longer than needed.
       fetch(action, { method: "POST", body: new FormData(form) }).then(function (r) {
         if (!r.ok) throw 0; form.reset(); show(S.thanks, "ok");
-      }).catch(function () { show(S.fix, "info"); });
+      }).catch(function () { show(S.fix, "warn"); });
     });
   });
 })();
