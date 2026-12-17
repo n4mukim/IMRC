@@ -570,3 +570,8 @@ em.plain{font-style:normal;border:0;background:none;padding:0;color:var(--forest
 @media(max-width:860px){.hero{margin-top:22px;min-height:max(560px,calc(100svh - 95px))}}
 /* write a post: 15px between the "editing a published post" box and the advertising-rules box */
 #ed-mode-published{margin-bottom:15px}
+/* page headings (under the navigation bar) are centred */
+.page-hero>.wrap{text-align:center}
+.page-hero h1{margin-inline:auto}
+.page-hero .lead{margin-inline:auto}
+.page-hero .crumbs,.page-hero .btn-row{justify-content:center}
