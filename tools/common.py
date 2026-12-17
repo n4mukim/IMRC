@@ -161,9 +161,7 @@ def nav_items():
             (t("Workshops & Consultation Groups", "워크숍과 자문 그룹", "ワークショップとコンサルテーショングループ"), eu("/professionals/#workshops")),
             (t("Scholarships", "장학금", "奨学金"), eu("/professionals/#scholarships")),
         ]),
-        (t("Blog", "블로그", "ブログ"), eu("/blog/"), [
-            (t("Latest posts", "최신 글", "最新の記事"), eu("/blog/")),
-        ]),
+        (t("Blog", "블로그", "ブログ"), eu("/blog/"), []),
     ]
 
 
@@ -191,11 +189,11 @@ def header(path, translated):
     items = []
     for label, href, subs in nav_items():
         sub = "".join(f'<li><a href="{h}">{s}</a></li>' for s, h in subs)
-        items.append(f'<li><a href="{href}">{label}{icon("chevron-down")}</a><ul class="sub">{sub}</ul></li>')
+        items.append(f'<li><a href="{href}">{label}{icon("chevron-down")}</a><ul class="sub">{sub}</ul></li>' if subs else f'<li><a href="{href}">{label}</a></li>')
     mobile = []
     for label, href, subs in nav_items():
         links = f'<a href="{href}"><strong>{t("Overview", "개요", "概要")}</strong></a>' + "".join(f'<a href="{h}">{s}</a>' for s, h in subs)
-        mobile.append(f'<details><summary>{label}{icon("chevron-down")}</summary><div>{links}</div></details>')
+        mobile.append(f'<details><summary>{label}{icon("chevron-down")}</summary><div>{links}</div></details>' if subs else f'<a class="m-link" href="{href}">{label}</a>')
     return f'''<a class="skip" href="#main">{t("Skip to main content", "본문으로 건너뛰기", "本文へスキップ")}</a>
 <div class="crisisbar" role="note">{icon("phone")}{t("Need urgent help? Call or text", "긴급한 도움이 필요하신가요? 전화 또는 문자:", "緊急のサポートが必要な方は、電話またはテキスト：")} <a href="tel:988">9&#8209;8&#8209;8</a> · <a href="tel:911">911</a></div>
 <header class="site-header"><div class="bar">
