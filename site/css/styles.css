@@ -631,3 +631,6 @@ em.plain{font-style:normal;border:0;background:none;padding:0;color:var(--forest
 .prose-blog .blog-body,#post-root .blog-body{max-width:100%}
 /* emphasised words in headings are bold, not underlined */
 em,.hero em,.page-hero em,.plain-head h1 em,h1 em,h2 em,h3 em{border-bottom:0;padding-bottom:0;font-weight:600;opacity:1}
+
+/* emphasised words in headings match the weight of the rest of the heading */
+em,.hero em,.page-hero em,.plain-head h1 em,h1 em,h2 em,h3 em{font-weight:inherit;border-bottom:0;padding-bottom:0}

@@ -51,7 +51,7 @@ def home():
 </div></section>'''
 
     intro = f'''<section class="section" aria-labelledby="intro-h"><div class="wrap center">
-<div class="intro reveal">{eyebrow(t("About IMRC", "IMRC 소개", "IMRCについて"))}<h2 id="intro-h" class="h2">{t("A centre for people whose lives cross cultures", "문화와 문화 사이를 살아가는 분들을 위한 센터", "文化のあいだで生きる人びとのためのセンター")}</h2>
+<div class="intro reveal">{eyebrow(t("About IMRC", "IMRC 소개", "IMRCについて"))}<h2 id="intro-h" class="h2">{t("A centre for people who lives cross cultures", "문화와 문화 사이를 살아가는 분들을 위한 센터", "文化のあいだで生きる人びとのためのセンター")}</h2>
 <p class="lead">{t("We bring together culturally responsive psychotherapy, community programs, clinical supervision and professional training for therapists from diverse backgrounds.",
                    "문화적으로 민감한 심리치료, 커뮤니티 프로그램, 임상 슈퍼비전, 다양한 배경의 치료사를 위한 전문 교육을 함께 이끌어 갑니다.",
                    "文化に配慮した心理療法、コミュニティプログラム、臨床スーパービジョン、多様な背景を持つセラピストのための専門トレーニングを、ひとつにつなぎます。")}</p></div>
@@ -159,7 +159,7 @@ def home():
 def about():
     path = "/about/"
     hero = page_hero([t("About", "소개", "私たちについて")],
-                     t("A centre for people whose lives <em>cross cultures</em>", "문화와 문화 사이를 살아가는 분들을 위한 <em>센터</em>", "文化の<em>あいだ</em>で生きる人びとのためのセンター"),
+                     t("A centre for people who lives <em>cross cultures</em>", "문화와 문화 사이를 살아가는 분들을 위한 <em>센터</em>", "文化の<em>あいだ</em>で生きる人びとのためのセンター"),
                      t("The Intercultural Mental Health & Resilience Research Centre (IMRC) brings together psychotherapy, community programs, clinical supervision and professional training.",
                        "상호문화 정신건강 및 회복탄력성 연구센터(IMRC)는 심리치료, 커뮤니티 프로그램, 임상 슈퍼비전, 전문 교육을 함께 이끌어 갑니다.",
                        "異文化メンタルヘルス＆レジリエンス研究センター（IMRC）は、心理療法、コミュニティプログラム、臨床スーパービジョン、専門職トレーニングを結びつけています。"),
