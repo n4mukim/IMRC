@@ -561,3 +561,6 @@ em.plain{font-style:normal;border:0;background:none;padding:0;color:var(--forest
 @media(max-width:700px){.ocards{grid-template-columns:1fr}}
 .for-therapists{margin:clamp(28px,4vw,48px) auto 0;max-width:62ch;color:var(--ink-2,#3b4a41);font-size:1rem;line-height:1.6}
 .for-therapists .link-arrow{margin-left:.4rem;white-space:nowrap}
+
+/* blog post: 15px between the end of the text and the copy-link / share row */
+.post-share,.share{margin-top:0;padding-top:15px}

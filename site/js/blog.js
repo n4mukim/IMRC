@@ -405,7 +405,7 @@
         '<div class="blog-body">' + body + '</div>' +
         (p.tags && p.tags.length ? '<p class="btags">' + p.tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</p>' : '') +
 
-        '<p><button type="button" class="btn btn-line btn-sm" id="copy-link" style="padding-right:1.1rem"><span>Copy link</span></button></p>';
+        '<p class="post-share"><button type="button" class="btn btn-line btn-sm" id="copy-link" style="padding-right:1.1rem"><span>Copy link</span></button></p>';
       $('#copy-link').addEventListener('click', function () { navigator.clipboard && navigator.clipboard.writeText(location.href); this.firstChild.textContent = 'Link copied'; });
       api.listPublished().then(function (all) {
         var rel = all.filter(function (x) { return x.slug !== slug && (x.tags || []).some(function (t) { return (p.tags || []).indexOf(t) > -1; }); }).slice(0, 3);
