@@ -110,7 +110,7 @@ html:lang(ko) .eyebrow,html:lang(ja) .eyebrow{letter-spacing:.06em;text-transfor
 .site-header{position:sticky;top:10px;z-index:100;padding:10px 12px 0}
 .bar{position:relative;width:min(1380px,100%);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .glass{background:rgba(255,255,255,.88);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border:1px solid var(--line);box-shadow:0 10px 34px -22px rgba(0,61,28,.5)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none;padding:6px 18px 6px 10px;border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:0 10px 34px -22px rgba(0,61,28,.5)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:0 10px 34px -22px rgba(0,61,28,.5)}
 .brand img{width:40px;height:auto}
 .brand b{font-size:1.3rem;font-weight:600;letter-spacing:-.04em;line-height:1;color:var(--forest)}
 .nav-pill{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:5px;border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border:1px solid var(--line);box-shadow:0 10px 34px -22px rgba(0,61,28,.5)}
@@ -148,7 +148,7 @@ html:lang(ko) .eyebrow,html:lang(ja) .eyebrow{letter-spacing:.06em;text-transfor
 .lang a{white-space:nowrap;min-width:46px;min-height:40px;display:grid;place-items:center;padding:.3rem .8rem;border-radius:999px;font-size:.82rem;font-weight:500;text-decoration:none;color:var(--ink-2);transition:background .25s,color .25s}
 .lang a[aria-current]{background:var(--forest);color:#fff}
 .lang a:not([aria-current]):hover{background:var(--tint-2);color:var(--forest)}
-@media(max-width:430px){.brand b{display:none}.brand{padding:6px 10px}.lang a{min-width:40px;padding:.3rem .55rem}}
+@media(max-width:430px){.brand b{display:none}.brand{padding:6px 12px}.lang a{min-width:40px;padding:.3rem .55rem}}
 
 /* ---------- botanical surfaces ---------- */
 .nature{background:

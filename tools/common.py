@@ -163,7 +163,6 @@ def nav_items():
         ]),
         (t("Blog", "블로그", "ブログ"), eu("/blog/"), [
             (t("Latest posts", "최신 글", "最新の記事"), eu("/blog/")),
-            (t("Write a post", "글 쓰기", "記事を書く"), eu("/blog/write/")),
         ]),
     ]
 

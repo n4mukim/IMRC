@@ -100,12 +100,12 @@ def home():
         f'<a class="ocard reveal" style="--i:{i};--lab:{olab[i]}" role="listitem" href="{h}"><span class="ocard-body"><span class="ocard-who">{w}</span><h3>{ti}</h3><p>{d}</p><span class="ocard-more">{more}{icon("arrow-right")}</span></span></a>'
         for i, (w, ti, d, img, h) in enumerate(offer))
     mission = f'''<section class="section" aria-labelledby="mission-h" style="padding-top:clamp(64px,9vw,130px)"><div class="wrap center">
-<div class="intro reveal">{eyebrow(t("Our mission", "미션", "ミッション"))}<h2 id="mission-h" class="h2">{t("To nurture culturally grounded therapists and strengthen resilience in the communities we serve.",
-                                                                                                        "문화에 뿌리를 둔 치료사를 길러내고, 지역사회의 회복탄력성을 키웁니다.",
-                                                                                                        "文化に根ざしたセラピストを育て、地域社会のレジリエンスを高めること。")}</h2>
-<p class="lead">{t("Compassion, respect for nature and commitment to community guide everything we do.",
-                   "자비, 자연에 대한 존중, 공동체에 대한 헌신이 우리의 모든 활동을 이끕니다.",
-                   "思いやり、自然への敬意、コミュニティへの献身が、私たちの活動の土台です。")}</p></div>
+<div class="intro reveal">{eyebrow(t("Our mission", "미션", "ミッション"))}<h2 id="mission-h" class="h2">{t("Care in your language, with respect for your culture, values and spiritual life.",
+                                                                                                        "당신의 언어로, 당신의 문화와 가치관, 영적인 삶을 존중하며 함께하는 돌봄.",
+                                                                                                        "あなたの言葉で、あなたの文化・価値観・スピリチュアルな生き方を大切にするケア。")}</h2>
+<p class="lead">{t("We offer therapy and community programs, and we train the therapists who provide them. Compassion, respect for nature and commitment to community guide everything we do.",
+                   "치료와 지역사회 프로그램을 제공하고, 이를 이끄는 치료사를 길러냅니다. 자비, 자연에 대한 존중, 공동체에 대한 헌신이 우리의 모든 활동을 이끕니다.",
+                   "セラピーと地域のプログラムを提供し、それを担うセラピストを育てています。思いやり、自然への敬意、コミュニティへの献身が、私たちの活動の土台です。")}</p></div>
 <div class="ocards" role="list" aria-label="{t("What we offer", "제공하는 것", "提供するもの")}">{ocards}</div></div></section>'''
 
     quote = f'''<section class="section quote" style="--img:url(/img/img3.jpg)" aria-label="{t("A thought that guides our work", "우리가 마음에 두는 문장", "私たちが大切にしている言葉")}"><div class="wrap reveal"><figure style="margin:0"><blockquote lang="en"><p style="margin:0">“The universe is a communion of subjects, not a collection of objects.”</p></blockquote>
