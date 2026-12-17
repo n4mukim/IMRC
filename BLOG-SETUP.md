@@ -35,7 +35,7 @@ Behaviour to know about: a declined applicant stays blocked from posting (their 
 - **Dashboard:** `/blog/dashboard/` lists the author's own posts with status badges and reviewer notes. **Editor:** `/blog/write/`.
 - **Autosave:** drafts save to the database about 4 seconds after typing stops. Published posts are never autosaved.
 - **Editing a published post:** a trusted author's changes go live at once; anyone else's go to a reviewer as a single open edit while the live post stays up. The database allows only one open edit per post.
-- **Before upload:** a checklist dialog checks the title, address, 50-word minimum, and image descriptions, and asks the author to confirm the writing guidelines.
+- **Before upload:** a checklist dialog checks the title, address and image descriptions, and asks the author to confirm the writing guidelines.
 - **Images:** JPEG, PNG, WebP or GIF, 5 MB max, resized to 1600px and converted to WebP in the browser, then stored in the `blog-images` bucket (created by `storage.sql`).
 - **Database safety net (`0005_editor.sql`):** even if someone skips the page and calls the API directly, posts containing scripts, event handlers, iframes or non-https images are refused, as are posts over 200,000 characters, more than 6 topics, or a cover image that is not an https address. The page also sanitises everything it displays.
 

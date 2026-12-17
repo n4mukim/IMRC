@@ -520,7 +520,6 @@
       return [
         { ok: !!p.title, text: 'The post has a title' },
         { ok: !!p.slug && slugOk(p.slug), text: 'The web address is valid' },
-        { ok: w >= 50, text: 'The post has at least 50 words (now ' + w + ')' },
         { ok: noAlt === 0, text: imgs.length ? 'Every image has a description' + (noAlt ? ' (' + noAlt + ' missing)' : '') : 'No images to describe' },
         { ok: !!cover, info: true, text: cover ? 'Cover image added' : 'No cover image (optional)' }
       ];
