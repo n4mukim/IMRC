@@ -604,6 +604,6 @@ em.plain{font-style:normal;border:0;background:none;padding:0;color:var(--forest
 .page-hero{margin-top:24px;min-height:max(420px,calc(100svh - 97px))}
 @media(max-width:860px){.page-hero{margin-top:22px;min-height:max(420px,calc(100svh - 95px))}}
 .foot-crisis a{color:#fff;text-underline-offset:3px}
-/* page headings (not the home hero) are 70% of the screen height */
-.page-hero{min-height:70svh}
-@media(max-width:860px){.page-hero{min-height:70svh}}
+/* page headings fill the screen again: 12px gap under the nav bar and on the left, right and bottom */
+.page-hero{min-height:max(420px,calc(100svh - 97px))}
+@media(max-width:860px){.page-hero{min-height:max(420px,calc(100svh - 95px))}}
