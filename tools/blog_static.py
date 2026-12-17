@@ -182,7 +182,7 @@ def render_post(p, posts):
 <p><a class="link-arrow" href="/blog/">{icon("arrow-right", "ic").replace("<svg ", '<svg style="transform:rotate(180deg)" ')} All posts</a></p>
 <article class="prose-blog" itemscope itemtype="https://schema.org/BlogPosting">
 <h1 class="h2" itemprop="headline" style="margin:1rem 0 1rem">{escape(title)}</h1>
-<p class="meta"><span itemprop="author">{escape(name)}</span> · <time datetime="{escape(p.get("published_at", ""))}" itemprop="datePublished">{escape(fmt_date(p.get("published_at", "")))}</time> · {reading_minutes(p)} min read</p>
+<p class="meta"><span itemprop="author">{escape(name)}</span> · <time datetime="{escape(p.get("published_at", ""))}" itemprop="datePublished">{escape(fmt_date(p.get("published_at", "")))}</time>{(" · Updated " + escape(fmt_date(p["edited_at"]))) if p.get("edited_at") else ""} · {reading_minutes(p)} min read</p>
 {f'<img class="post-cover" src="{escape(cover, quote=True)}" alt="">' if cover else ""}
 <div class="blog-body" itemprop="articleBody">{body}</div>
 {tag_html}{author_card}

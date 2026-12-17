@@ -54,6 +54,15 @@
 <button type="button" class="btn btn-line btn-sm" id="ed-cover-clear" hidden><span>Remove</span><span class="arr-wrap"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></span></button></div>
 <input id="ed-cover-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden><p class="hint">JPEG, PNG, WebP or GIF, up to 5 MB. A wide landscape photo works best.</p></div>
 
+<div class="card" id="ed-byline-box" style="margin:0 0 1.4rem"><h2 class="h3">Name and dates</h2>
+<div class="field"><label for="ed-byline">Published under the name <span class="req" aria-hidden="true">*</span></label><input id="ed-byline" maxlength="80" autocomplete="off" placeholder="For example: Emma Lim, RP">
+<p class="hint">This is the name readers see on the post. It is never filled in from your account username. <button type="button" class="link-arrow" id="ed-use-name" style="background:none;border:0;padding:0;cursor:pointer;text-decoration:underline">Use my account name</button></p></div>
+<div class="split split-even" style="gap:1rem">
+<div class="field"><label for="ed-pubdate">Publication date</label><input id="ed-pubdate" type="date"><p class="hint">Leave blank to use the day the post goes live.</p></div>
+<div class="field"><label for="ed-editdate">Last edited date</label><input id="ed-editdate" type="date"><p class="hint">Optional. Shown as “Updated” on the post.</p></div></div>
+<details style="margin-top:.4rem"><summary>Change my account name</summary>
+<div class="field" style="margin-top:.8rem"><label for="ed-myname">Your name</label><input id="ed-myname" maxlength="80" autocomplete="name"><p class="hint">Saved to your account. It is not shown publicly unless you choose “Use my account name” above.</p></div>
+<button type="button" class="btn btn-line btn-sm" id="ed-myname-save"><span>Save my name</span><span class="arr-wrap"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></button> <span id="ed-myname-msg" class="small muted" role="status"></span></details></div>
 <div class="field"><span class="lbl" id="ed-body-lbl">Post</span>
 <div id="ed-toolbar" class="toolbar" role="toolbar" aria-label="Formatting" aria-controls="ed-body">
 <select id="ed-fmt" aria-label="Text style"><option value="p">Paragraph</option><option value="h2">Heading</option><option value="h3">Subheading</option><option value="blockquote">Quote</option></select>

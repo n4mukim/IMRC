@@ -103,6 +103,9 @@
       },
       remove: function (id) { store(load().filter(function (x) { return !(x.id === id && x.status === 'draft'); })); return Promise.resolve(); },
       removeAny: function (id) { store(load().filter(function (x) { return x.id !== id; })); return Promise.resolve(); },
+      setDisplay: function (id, f) { var a = load(), p = a.filter(function (x) { return x.id === id; })[0]; if (p) { p.byline = f.byline; p.display_published_at = f.pubdate || null; p.display_edited_at = f.editdate || null; if (f.pubdate) p.published_at = f.pubdate + 'T12:00:00Z'; p.edited_at = f.editdate || null; store(a); } return Promise.resolve(); },
+      myName: function () { return Promise.resolve(me.name); },
+      saveMyName: function (uid, name) { me.name = name; return Promise.resolve(); },
       editPublished: function (id, f) {
         var a = load(), p = a.filter(function (x) { return x.id === id; })[0];
         if (!p || p.status !== 'published') return Promise.reject(new Error('Only published posts are edited this way.'));
@@ -168,12 +171,12 @@
       if (!ids.length) return Promise.resolve(posts);
       return sb.from('public_authors').select('id,display_name,bio,affiliation').in('id', ids).then(function (r) {
         var m = {}; (r.data || []).forEach(function (a) { m[a.id] = a; });
-        posts.forEach(function (p) { var a = m[p.author_id]; p.author_name = a ? a.display_name : 'IMRC'; p.author_bio = a ? a.bio : ''; p.author_affiliation = a ? a.affiliation : ''; });
+        posts.forEach(function (p) { var a = m[p.author_id]; p.author_name = p.byline || 'IMRC'; p.author_bio = a ? a.bio : ''; p.author_affiliation = a ? a.affiliation : ''; });
         return posts;
       });
     }
-    function norm(p) { p.cover = p.cover_image_url; return p; }
-    var cols = 'id,slug,title,excerpt,body,cover_image_url,tags,status,reviewer_note,published_at,updated_at,author_id';
+    function norm(p) { p.cover = p.cover_image_url; if (p.display_published_at) p.published_at = p.display_published_at; p.edited_at = p.display_edited_at || null; return p; }
+    var cols = 'id,slug,title,excerpt,body,cover_image_url,tags,status,reviewer_note,published_at,updated_at,author_id,byline,display_published_at,display_edited_at';
     var failures = 0, lockedUntil = 0;
     return {
       demo: false,
@@ -254,11 +257,14 @@
       listMine: function (uid) { return sb.from('posts').select(cols).eq('author_id', uid).order('updated_at', { ascending: false }).then(fail).then(function (a) { return a.map(norm); }); },
       getMine: function (id) { return sb.from('posts').select(cols).eq('id', id).maybeSingle().then(fail).then(function (p) { return p ? norm(p) : null; }); },
       save: function (p, uid) {
-        var row = { title: p.title, slug: p.slug || null, excerpt: p.excerpt, body: p.body, cover_image_url: p.cover || null, tags: p.tags };
+        var row = { title: p.title, slug: p.slug || null, excerpt: p.excerpt, body: p.body, cover_image_url: p.cover || null, tags: p.tags, byline: p.byline || null, display_published_at: p.pubdate ? p.pubdate + 'T12:00:00Z' : null, display_edited_at: p.editdate ? p.editdate + 'T12:00:00Z' : null };
         if (p.id) return sb.from('posts').update(row).eq('id', p.id).select(cols).single().then(fail).then(norm);
         row.author_id = uid; return sb.from('posts').insert(row).select(cols).single().then(fail).then(norm);
       },
       remove: function (id) { return sb.from('posts').delete().eq('id', id).eq('status', 'draft').then(fail); },
+      setDisplay: function (id, f) { return sb.rpc('set_post_display', { p_post: id, p_byline: f.byline || null, p_published: f.pubdate ? f.pubdate + 'T12:00:00Z' : null, p_edited: f.editdate ? f.editdate + 'T12:00:00Z' : null }).then(fail); },
+      myName: function (uid) { return sb.from('profiles').select('display_name').eq('id', uid).single().then(fail).then(function (r) { return r.display_name || ''; }); },
+      saveMyName: function (uid, name) { return sb.from('profiles').update({ display_name: name }).eq('id', uid).then(fail); },
       removeAny: function (id) { return sb.from('posts').delete().eq('id', id).select('id').then(fail).then(function (r) { if (!r || !r.length) throw new Error('The post was not deleted. Your account may not be allowed to delete it.'); }); },
       editPublished: function (id, f) { return sb.rpc('edit_published_post', { p_post: id, p_title: f.title, p_excerpt: f.excerpt, p_body: f.body, p_cover: f.cover || null, p_tags: f.tags }).then(fail); },
       getOpenRevision: function (postId) {
@@ -303,7 +309,7 @@
     return '<a class="bcard" href="/blog/post/?slug=' + encodeURIComponent(p.slug) + '">' + img + '<span class="bcard-body">' +
       (p.tags && p.tags.length ? '<span class="btags">' + p.tags.slice(0, 3).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</span>' : '') +
       '<h3>' + esc(p.title) + '</h3><p>' + esc(p.excerpt || textOf(p.body || '').slice(0, 160)) + '</p>' +
-      '<span class="meta">' + esc(p.author_name || 'IMRC') + ' · ' + esc(fmtDate(p.published_at)) + '</span></span></a>';
+      '<span class="meta">' + esc(p.byline || 'IMRC') + ' · ' + esc(fmtDate(p.published_at)) + '</span></span></a>';
   }
 
   /* ---------- /blog/ ---------- */
@@ -395,10 +401,10 @@
       $('#post-hero-title').textContent = p.title;
       var body = sanitize(p.body || '');
       root.innerHTML = (p.cover ? '<img class="post-cover" src="' + esc(p.cover) + '" alt="">' : '') +
-        '<p class="meta">' + esc(p.author_name || 'IMRC') + ' · ' + esc(fmtDate(p.published_at)) + '</p>' +
+        '<p class="meta">' + esc(p.byline || p.author_name || 'IMRC') + ' · ' + esc(fmtDate(p.published_at)) + (p.edited_at ? ' · Updated ' + esc(fmtDate(p.edited_at)) : '') + '</p>' +
         '<div class="blog-body">' + body + '</div>' +
         (p.tags && p.tags.length ? '<p class="btags">' + p.tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</p>' : '') +
-        '<aside class="author-card"><strong>' + esc(p.author_name || 'IMRC') + '</strong>' + (p.author_affiliation ? '<br><span class="muted small">' + esc(p.author_affiliation) + '</span>' : '') + (p.author_bio ? '<p class="small">' + esc(p.author_bio) + '</p>' : '') + '</aside>' +
+        '<aside class="author-card"><strong>' + esc(p.byline || p.author_name || 'IMRC') + '</strong>' + (p.author_affiliation ? '<br><span class="muted small">' + esc(p.author_affiliation) + '</span>' : '') + (p.author_bio ? '<p class="small">' + esc(p.author_bio) + '</p>' : '') + '</aside>' +
         '<p class="notice" role="note">This post is for education and is not a substitute for professional assessment or treatment. Views are the author’s own.</p>' +
         '<p><button type="button" class="btn btn-line btn-sm" id="copy-link" style="padding-right:1.1rem"><span>Copy link</span></button></p>';
       $('#copy-link').addEventListener('click', function () { navigator.clipboard && navigator.clipboard.writeText(location.href); this.firstChild.textContent = 'Link copied'; });
@@ -460,6 +466,12 @@
       var f = coverFile.files[0]; coverFile.value = ''; if (!f) return; say('Uploading cover…', 'info');
       api.upload(f, me.id).then(function (url) { cover = url; showCover(); mark(); say('Cover image set.', 'ok'); }).catch(function (err) { say(err.message, 'info'); });
     });
+    $('#ed-byline').addEventListener('input', mark); $('#ed-pubdate').addEventListener('input', mark); $('#ed-editdate').addEventListener('input', mark);
+    $('#ed-use-name').addEventListener('click', function () { api.myName(me.id).then(function (n) { if (n) { $('#ed-byline').value = n; mark(); } }); });
+    $('#ed-myname-save').addEventListener('click', function () {
+      var n = $('#ed-myname').value.trim(), m = $('#ed-myname-msg'); if (!n) { m.textContent = 'Enter a name first.'; return; }
+      api.saveMyName(me.id, n).then(function () { m.textContent = 'Saved.'; }).catch(function (e) { m.textContent = 'Could not save: ' + e.message; });
+    });
     $('#ed-cover-clear').addEventListener('click', function () { cover = ''; showCover(); mark(); });
     function showCover() { var im = $('#ed-cover-img'); im.hidden = !cover; if (cover) im.src = cover; $('#ed-cover-empty').hidden = !!cover; $('#ed-cover-btn-t').textContent = cover ? 'Replace cover photo' : 'Upload cover photo'; $('#ed-cover-clear').hidden = !cover; }
     $('#ed-title').addEventListener('input', function () { mark(); if (!slugTouched && mode !== 'published') $('#ed-slug').value = this.value.trim() ? slugify(this.value) : ''; });
@@ -468,7 +480,7 @@
     function collect() {
       var title = $('#ed-title').value.trim(), body = sanitize(ed.innerHTML), slug = $('#ed-slug').value.trim() || (title ? slugify(title) : '');
       var tags = $('#ed-tags').value.split(',').map(function (t) { return t.trim().toLowerCase().slice(0, 30); }).filter(Boolean).slice(0, 6);
-      return { id: postId || undefined, title: title, slug: slug, excerpt: $('#ed-excerpt').value.trim() || textOf(body).slice(0, 180), body: body, cover: cover, tags: tags };
+      return { byline: $('#ed-byline').value.trim(), pubdate: $('#ed-pubdate').value, editdate: $('#ed-editdate').value, id: postId || undefined, title: title, slug: slug, excerpt: $('#ed-excerpt').value.trim() || textOf(body).slice(0, 180), body: body, cover: cover, tags: tags };
     }
     function friendly(err) {
       var m = err && err.message || '';
@@ -502,6 +514,8 @@
       var p = collect(); if (!p.title || !textOf(p.body)) { say('A post needs a title and some text.', 'info'); return; }
       busy(true);
       (revId ? api.updateRevision(revId, p).then(function () { return revId; }) : api.editPublished(postId, p)).then(function (rid) {
+        return (rid === null ? api.setDisplay(postId, p) : Promise.resolve()).then(function () { return rid; });
+      }).then(function (rid) {
         dirty = false; stamp('Saved · ' + nowTime());
         if (rid === null) say('Your changes are live.', 'ok'); else { revId = rid; say('Your edit was sent to a reviewer. The live post stays as it is until it is approved.', 'ok'); }
       }).catch(function (err) { say('Could not save: ' + friendly(err), 'info'); }).finally(function () { busy(false); });
@@ -527,6 +541,7 @@
       return [
         { ok: !!p.title, text: 'The post has a title' },
         { ok: !!p.slug && slugOk(p.slug), text: 'The web address is valid' },
+        { ok: !!p.byline, text: p.byline ? 'Published under the name “' + p.byline + '”' : 'Add the name this post is published under' },
         { ok: noAlt === 0, text: imgs.length ? 'Every image has a description' + (noAlt ? ' (' + noAlt + ' missing)' : '') : 'No images to describe' },
         { ok: !!cover, info: true, text: cover ? 'Cover image added' : 'No cover image (optional)' }
       ];
@@ -573,10 +588,12 @@
     function fill(p) {
       $('#ed-title').value = p.title || ''; $('#ed-slug').value = p.slug || ''; slugTouched = !!p.slug; ed.innerHTML = sanitize(p.body || ''); $('#ed-excerpt').value = p.excerpt || '';
       $('#ed-tags').value = (p.tags || []).join(', '); cover = p.cover || ''; showCover(); counts();
+      $('#ed-byline').value = p.byline || ''; $('#ed-pubdate').value = (p.display_published_at || p.pubdate || '').slice(0, 10); $('#ed-editdate').value = (p.display_edited_at || p.editdate || '').slice(0, 10);
     }
     function load() {
       api.session().then(function (s) {
         me = s; var ok = isWriter(s); gate.hidden = ok; form.hidden = !ok;
+        if (ok) api.myName(s.id).then(function (n) { $('#ed-myname').value = n; }).catch(function () {});
         if (!ok) { $('#gate-msg').textContent = s ? 'Your account is waiting for approval, so you cannot write posts yet.' : 'Only approved IMRC authors can write posts. Sign in on the blog page to continue.'; return; }
         draftBar();
         if (!postId) {

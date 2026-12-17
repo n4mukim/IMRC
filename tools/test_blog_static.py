@@ -139,12 +139,14 @@ class Fetch(unittest.TestCase):
             def do_GET(self):
                 seen.append((self.path, self.headers.get("apikey")))
                 body = ([{"id": "p1", "slug": "hello", "title": "Hello", "excerpt": None, "body": "<p>x</p>", "cover_image_url": None, "tags": None,
-                          "published_at": "2026-10-01T00:00:00Z", "updated_at": None, "author_id": "a1"}] if "/posts" in self.path
+                          "published_at": "2026-10-01T00:00:00Z", "updated_at": None, "author_id": "a1", "byline": "Mina Park", "display_published_at": "2026-09-15T12:00:00Z", "display_edited_at": "2026-09-20T12:00:00Z"}] if "/posts" in self.path
                         else [{"id": "a1", "display_name": "Mina", "bio": "B", "affiliation": "A"}])
                 data = json.dumps(body).encode()
                 self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers(); self.wfile.write(data)
         out = fp.fetch(self.serve(H), "anon-key")
-        self.assertEqual(out[0]["author"]["name"], "Mina")
+        self.assertEqual(out[0]["author"]["name"], "Mina Park")          # the byline, never the account name
+        self.assertEqual(out[0]["published_at"], "2026-09-15T12:00:00Z")   # the display date wins
+        self.assertEqual(out[0]["edited_at"], "2026-09-20T12:00:00Z")
         self.assertEqual(out[0]["tags"], [])
         self.assertTrue(any("status=eq.published" in p for p, _ in seen))
         self.assertTrue(all(k == "anon-key" for _, k in seen))

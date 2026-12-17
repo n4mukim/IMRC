@@ -27,7 +27,7 @@ def _get(url, key, opener=urlopen):
 
 def fetch(base_url, key, opener=urlopen):
     base = base_url.rstrip("/")
-    cols = "id,slug,title,excerpt,body,cover_image_url,tags,published_at,updated_at,author_id"
+    cols = "id,slug,title,excerpt,body,cover_image_url,tags,published_at,updated_at,author_id,byline,display_published_at,display_edited_at"
     rows = _get(f"{base}/rest/v1/posts?select={cols}&status=eq.published&order=published_at.desc&limit=1000", key, opener)
     if not isinstance(rows, list):
         raise RuntimeError("unexpected response from the posts endpoint")
@@ -42,10 +42,11 @@ def fetch(base_url, key, opener=urlopen):
         a = authors.get(r.get("author_id"), {})
         out.append({
             "id": r["id"], "slug": r["slug"], "title": r["title"], "excerpt": r.get("excerpt") or "", "body": r.get("body") or "",
-            "cover": r.get("cover_image_url"), "tags": r.get("tags") or [], "published_at": r.get("published_at"),
-            "updated_at": r.get("updated_at"),
-            "author": {"name": a.get("display_name") or "IMRC", "bio": a.get("bio") or "", "affiliation": a.get("affiliation") or ""},
+            "cover": r.get("cover_image_url"), "tags": r.get("tags") or [], "published_at": r.get("display_published_at") or r.get("published_at"),
+            "updated_at": r.get("display_edited_at") or r.get("updated_at"), "edited_at": r.get("display_edited_at"),
+            "author": {"name": (r.get("byline") or "").strip() or "IMRC", "bio": a.get("bio") or "", "affiliation": a.get("affiliation") or ""},
         })
+    out.sort(key=lambda x: x.get("published_at") or "", reverse=True)
     return out
 
 
