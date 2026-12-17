@@ -65,7 +65,7 @@ def blog():
 
 <div class="card card-sage" style="margin-top:clamp(40px,6vw,72px)">
 <h2 class="h3">Write for IMRC</h2>
-<p id="blog-pending" hidden>Your author application is waiting for approval. You can write posts once a reviewer approves it.</p>
+<p id="blog-pending" hidden>Your account is signed in but is not set up to write yet. Please contact IMRC.</p>
 <div id="blog-signin-wrap" class="split split-even" style="margin-top:1rem;align-items:start">
 <div class="stack"><p class="muted" style="margin:0">Anyone can apply to write. A reviewer approves each author, and every post is reviewed before it goes live (trusted authors publish straight away).</p>
 <p style="margin:0">{btn("Apply to write", "/blog/join/", "dark")}</p></div>
