@@ -617,3 +617,6 @@ em.plain{font-style:normal;border:0;background:none;padding:0;color:var(--forest
 .plain-head-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .plain-head h1{margin:0}
 .plain-head+.section-tight{padding-top:0}
+/* blog index: two posts per row (one column on phones) */
+#blog-grid{grid-template-columns:repeat(2,1fr)}
+@media(max-width:600px){#blog-grid{grid-template-columns:1fr}}
