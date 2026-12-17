@@ -103,8 +103,8 @@ def home():
 <div class="ocards" role="list" aria-label="{t("What we offer", "제공하는 것", "提供するもの")}">{ocards}</div>
 <p class="for-therapists reveal">{t("Care for community and nature. Practise mindfulness. Tend the spirit. Here is a place you can grow.", "공동체와 자연을 돌보고, 마인드풀니스를 수련하고, 영성을 가꾸는 곳. 여기서 성장할 수 있어요.", "コミュニティと自然を大切にし、マインドフルネスを実践し、スピリットを育む。ここは、あなたが成長できる場所です。")} <a class="link-arrow" href="{eu("/professionals/")}">{t("For therapists", "치료사를 위해", "セラピストの方へ")}{icon("arrow-right")}</a></p></div></section>'''
 
-    quote = f'''<section class="section quote" style="--img:url(/img/img3.jpg)" aria-label="{t("A thought that guides our work", "우리가 마음에 두는 문장", "私たちが大切にしている言葉")}"><div class="wrap reveal"><figure style="margin:0"><blockquote lang="en"><p style="margin:0">“The universe is a communion of subjects, not a collection of objects.”</p></blockquote>
-<figcaption>Thomas Berry{'<span class="trans" lang="ko">“우주는 대상들의 집합이 아니라 주체들의 친교입니다.” (참고용 번역)</span>' if L() == "ko" else ''}{'<span class="trans" lang="ja">「宇宙は対象の寄せ集めではなく、主体どうしの交わりである。」（参考訳）</span>' if L() == "ja" else ''}</figcaption></figure></div></section>'''
+    quote = f'''<section class="section quote" style="--img:url(/img/img3.jpg)" aria-label="{t("A thought that guides our work", "우리가 마음에 두는 문장", "私たちが大切にしている言葉")}"><div class="wrap reveal"><figure style="margin:0"><blockquote lang="en"><p style="margin:0">“It is never too late to be what you might have been.”</p></blockquote>
+<figcaption>George Eliot{'<span class="trans" lang="ko">“당신이 될 수 있었던 모습이 되기에, 너무 늦은 때란 없습니다.” (참고용 번역)</span>' if L() == "ko" else ''}{'<span class="trans" lang="ja">「なりえたはずの自分になるのに、遅すぎるということはない。」（参考訳）</span>' if L() == "ja" else ''}</figcaption></figure></div></section>'''
 
     langs = [("en", "Hello", "English", t("Practitioners who work in English", "영어로 상담하는 치료사", "英語で対応するセラピスト")),
              ("ko", "안녕하세요", "한국어", t("Practitioners who work in Korean", "한국어로 상담하는 치료사", "韓国語で対応するセラピスト")),
