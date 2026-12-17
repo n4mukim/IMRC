@@ -19,12 +19,12 @@ def professionals():
 <p>Emma Lim, RP, is a certified clinical supervisor RP (Registered Psychotherapist) with over 30 years of clinical experience.</p>
 <dl class="defs"><dt>1:1 supervision</dt><dd>Online, bi-weekly or monthly</dd><dt>Group consultation</dt><dd>90 minutes, 3–6 participants</dd><dt>Languages</dt><dd>English · 한국어 · 日本語</dd><dt>Scholarships</dt><dd>Available for supervision and training</dd></dl>
 <p>{btn("Enquire about supervision", "/contact/", "dark")}</p></div></div></section>
-<section class="section" id="workshops" style="padding-top:0" aria-labelledby="ws-h"><div class="wrap split">
+<section class="section" id="workshops" aria-labelledby="ws-h"><div class="wrap split">
 <div class="reveal">{eyebrow("Workshops & Consultation Groups")}<h2 id="ws-h" class="h2">Workshops and consultation groups</h2></div>
 <div class="reveal stack" style="--i:1"><p class="lead">Professional workshops and peer consultation groups for therapists from diverse backgrounds. Registration for professional workshops uses Stripe checkout.</p>
 <div class="empty" id="ws-empty" style="grid-template-columns:1fr"><div><h3>No workshops are open for registration right now.</h3><p class="muted">Join the monthly newsletter to hear when new professional workshops open.</p></div>{newsletter_form("nl-ws")}</div>
 <div data-sessions data-limit="0"></div></div></div></section>
-<section class="section" id="scholarships" style="padding-top:0" aria-labelledby="sch-h"><div class="wrap split">
+<section class="section" id="scholarships" aria-labelledby="sch-h"><div class="wrap split">
 <div class="reveal">{eyebrow("Scholarships")}<h2 id="sch-h" class="h2">Scholarships for supervision and training</h2></div>
 <div class="reveal stack" style="--i:1"><p class="lead">IMRC is a place for therapists to grow. Scholarships are available for CRPO supervision and training, so cost does not have to stand in the way.</p>
 <p>{btn("Ask about scholarships", "/contact/", "dark")}</p></div></div></section>
@@ -41,7 +41,7 @@ def blog():
     path = "/blog/"
     body = f'''<section class="section-tight"><div class="wrap"><div id="blog-demo" class="notice" hidden></div>
 <div class="btn-row" id="blog-auth" style="justify-content:flex-end"><a id="blog-signin-link" class="btn btn-line btn-sm" href="#blog-signin-wrap"><span>Sign in</span><span class="arr-wrap">{icon("arrow-right", "arr")}</span></a><button type="button" id="blog-signout-top" class="btn btn-line btn-sm" data-signout hidden><span>Sign out</span><span class="arr-wrap">{icon("arrow-right", "arr")}</span></button></div></div></section>
-<section class="section" style="padding-top:clamp(24px,4vw,48px)" aria-labelledby="posts-h"><div class="wrap">
+<section class="section" aria-labelledby="posts-h"><div class="wrap">
 
 <div id="blog-mine" class="card reveal in" hidden style="margin-bottom:clamp(32px,5vw,56px)">
 <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:1rem">
@@ -84,7 +84,7 @@ def blog():
 def blog_dashboard():
     path = "/blog/dashboard/"
     chip = lambda g, label, on=False: f'<button type="button" aria-pressed="{"true" if on else "false"}" data-g="{g}">{label} <span class="badge">0</span></button>'
-    body = f'''<section class="section" style="padding-top:clamp(28px,4vw,48px)"><div class="wrap-narrow">
+    body = f'''<section class="section"><div class="wrap-narrow">
 <div id="blog-demo" class="notice" hidden style="margin-bottom:1rem"></div>
 <div id="db-gate" class="card"><h1 class="h3">Dashboard</h1><p>Only approved IMRC authors have a dashboard. <a class="link-arrow" href="/blog/">Go to the blog page to sign in or apply</a></p></div>
 <div id="db-main" hidden>
@@ -100,7 +100,7 @@ def blog_dashboard():
 
 def blog_join():
     path = "/blog/join/"
-    body = f'''<section class="section" style="padding-top:clamp(28px,4vw,48px)"><div class="wrap-narrow">
+    body = f'''<section class="section"><div class="wrap-narrow">
 <div id="join-demo" class="notice" hidden style="margin-bottom:1rem">{icon("info")}<p><strong>Demo mode.</strong> Nothing is emailed and there is no CAPTCHA. Your application is saved in this browser, and you can approve it from the <a href="/blog/review/">review page</a> by choosing “Reviewer” in the demo bar.</p></div>
 <p><a class="link-arrow" href="/blog/">All posts</a></p>
 <h1 class="h2" style="margin:1rem 0">Apply to write for IMRC</h1>
@@ -127,7 +127,7 @@ def blog_review():
     path = "/blog/review/"
     chip = lambda attr, key, label, on=False, badge=True: f'<button type="button" aria-pressed="{"true" if on else "false"}" {attr}="{key}">{label}{" <span class=badge>0</span>" if badge else ""}</button>'
     tab = lambda key, label, cnt=False: f'<button type="button" role="tab" id="tab-{key}" data-tab="{key}" aria-controls="panel-{key}" aria-selected="false" tabindex="-1">{label}{f" <span class=badge id=cnt-{key}>0</span>" if cnt else ""}</button>'
-    body = f'''<section class="section" style="padding-top:clamp(28px,4vw,48px)"><div class="wrap">
+    body = f'''<section class="section"><div class="wrap">
 <div id="blog-demo" class="notice" hidden style="margin-bottom:1rem"></div>
 <div id="rv-gate" class="card" style="max-width:640px"><h1 class="h3">Review</h1><p>Only IMRC reviewers can open this page. <a class="link-arrow" href="/blog/">Go to the blog page to sign in</a></p></div>
 <div id="rv-main" hidden>
@@ -164,18 +164,18 @@ def blog_review():
 
 def blog_post():
     path = "/blog/post/"
-    body = f'''<section class="section" style="padding-top:clamp(32px,5vw,56px)"><div class="wrap-narrow">
+    body = f'''<section class="section"><div class="wrap-narrow">
 <p><a class="link-arrow" href="/blog/">{icon("arrow-right", "ic").replace('<svg ', '<svg style="transform:rotate(180deg)" ')} All posts</a></p>
 <h1 class="h2" id="post-hero-title" style="margin:1rem 0 1.4rem">Loading…</h1>
 <article id="post-root" class="prose-blog"></article></div></section>
-<section class="section" id="post-related" hidden style="padding-top:0"><div class="wrap"><h2 class="h3" style="margin-bottom:1.2rem">Related posts</h2><div id="post-related-grid" class="bgrid"></div></div></section>'''
+<section class="section" id="post-related" hidden><div class="wrap"><h2 class="h3" style="margin-bottom:1.2rem">Related posts</h2><div id="post-related-grid" class="bgrid"></div></div></section>'''
     return path, page(path, "Blog post", "A post on the IMRC blog.", body, translated=False, lang_notice=True, scripts=BLOG_SCRIPTS, body_attrs=' data-blog="post"', noindex=True)
 
 
 def blog_write():
     path = "/blog/write/"
     tb = lambda cmd, label, inner: f'<button type="button" class="tbtn" data-cmd="{cmd}" aria-label="{label}" aria-pressed="false">{inner}</button>'
-    body = f'''<section class="section" style="padding-top:clamp(28px,4vw,48px)"><div class="wrap-narrow">
+    body = f'''<section class="section"><div class="wrap-narrow">
 <div id="blog-demo" class="notice" hidden style="margin-bottom:1rem"></div>
 <div id="write-gate" class="card"><h1 class="h3">Write a post</h1><p id="gate-msg">Checking your account…</p><p><a class="link-arrow" href="/blog/">Go to the blog page to sign in</a></p></div>
 

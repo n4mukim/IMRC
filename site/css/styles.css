@@ -575,3 +575,26 @@ em.plain{font-style:normal;border:0;background:none;padding:0;color:var(--forest
 .page-hero h1{margin-inline:auto}
 .page-hero .lead{margin-inline:auto}
 .page-hero .crumbs,.page-hero .btn-row{justify-content:center}
+
+/* ---- one spacing system for every page ----
+   --gap is the space between any two blocks of a page: hero -> first section, section -> section, section -> footer.
+   Plain sections that follow a plain section drop their top padding, so the gap is --gap and never double. */
+:root{--gap:clamp(72px,9vw,120px);--cb:40px}
+.section,.section-tight{padding-block:var(--gap)}
+.section:not(.dark):not(.photo):not(.quote)+.section:not(.dark):not(.photo):not(.quote){padding-top:0}
+.section-tight:has(+.section:not(.dark):not(.photo):not(.quote)){padding-bottom:0}
+
+/* page headings fill the first screen: the same 12px gap under the nav bar and on the left, right and bottom */
+.page-hero{margin:14px 12px 12px;min-height:max(420px,calc(100svh - var(--cb) - 87px));display:grid;place-items:center}
+.page-hero>.wrap{width:min(1200px,100% - 2*var(--gut));padding-block:clamp(48px,7vw,96px)}
+@media(max-width:860px){.page-hero{margin-top:12px;min-height:max(420px,calc(100svh - var(--cb) - 85px))}}
+@media(min-width:700px){.crisisbar{box-sizing:border-box;height:var(--cb);display:flex;align-items:center;justify-content:center}}
+/* boxed sections (dark photo, quote) sit flush with the gap; two boxes in a row keep 12px between them */
+.dark,.quote{margin:0 12px}
+:is(.dark,.quote,.page-hero,.hero)+:is(.dark,.quote){margin-top:12px}
+/* the hero already has 12px below it, so the first plain section after it adds the rest */
+:is(.page-hero,.hero)+.section:not(.dark):not(.photo):not(.quote){padding-top:calc(var(--gap) - 12px)}
+:is(.page-hero,.hero)+.section-tight{padding-top:calc(var(--gap) - 12px)}
+.stats{padding-top:0;padding-bottom:var(--gap)}
+.crisisbar{gap:.35em}
+@media(min-width:700px){.crisisbar .ic{margin-right:0}}

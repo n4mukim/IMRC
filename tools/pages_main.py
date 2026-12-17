@@ -50,7 +50,7 @@ def home():
 <div class="btn-row">{btn(t("Join a Program", "프로그램 참여", "プログラムに参加する"), u("/programs/#calendar"), "reg")}{btn(t("Grow with us", "함께 성장해요", "ともに成長しましょう"), eu("/professionals/"), "blue")}{btn(t("Find a Practitioner", "치료사 찾기", "セラピストを探す"), u("/find-care/#practitioners"), "find")}</div>
 </div></section>'''
 
-    intro = f'''<section class="section" aria-labelledby="intro-h" style="padding-bottom:clamp(40px,6vw,80px)"><div class="wrap center">
+    intro = f'''<section class="section" aria-labelledby="intro-h"><div class="wrap center">
 <div class="intro reveal">{eyebrow(t("About IMRC", "IMRC 소개", "IMRCについて"))}<h2 id="intro-h" class="h2">{t("A centre for people whose lives cross cultures", "문화와 문화 사이를 살아가는 분들을 위한 센터", "文化のあいだで生きる人びとのためのセンター")}</h2>
 <p class="lead">{t("We bring together culturally responsive psychotherapy, community programs, clinical supervision and professional training for therapists from diverse backgrounds.",
                    "문화적으로 민감한 심리치료, 커뮤니티 프로그램, 임상 슈퍼비전, 다양한 배경의 치료사를 위한 전문 교육을 함께 이끌어 갑니다.",
@@ -93,7 +93,7 @@ def home():
     ocards = "".join(
         f'<a class="ocard reveal" style="--i:{i};--lab:{olab[i]}" role="listitem" href="{h}"><span class="ocard-body"><span class="ocard-who">{w}</span><h3>{ti}</h3><p>{d}</p><span class="ocard-more">{more}{icon("arrow-right")}</span></span></a>'
         for i, (w, ti, d, img, h) in enumerate(offer))
-    mission = f'''<section class="section" aria-labelledby="mission-h" style="padding-top:clamp(64px,9vw,130px)"><div class="wrap center">
+    mission = f'''<section class="section" aria-labelledby="mission-h"><div class="wrap center">
 <div class="intro reveal">{eyebrow(t("Our mission", "미션", "ミッション"))}<h2 id="mission-h" class="h2">{t("Care in your language, with respect for your culture, values and spiritual life.",
                                                                                                         "당신의 언어로, 당신의 문화와 가치관, 영적인 삶을 존중하며 함께하는 돌봄.",
                                                                                                         "あなたの言葉で、あなたの文化・価値観・スピリチュアルな生き方を大切にするケア。")}</h2>
@@ -113,14 +113,14 @@ def home():
         f'<a class="langcard reveal" style="--i:{i}" href="{u("/find-care/#practitioners")}"><span class="hi" lang="{c}">{hi}</span><span><strong lang="{c}">{nm}</strong><span class="sub-l">{d}</span></span><span class="go">{icon("arrow-right")}</span></a>'
         for i, (c, hi, nm, d) in enumerate(langs))
     approaches = "".join(f'<li class="pill">{a}</li>' for a in (t("Mindfulness-based", "마음챙김 기반", "マインドフルネス"), "ACT", "AEDP", "DBT", t("Sandplay", "모래놀이", "箱庭・サンドプレイ")))
-    care = f'''<section class="section" style="padding-top:0" aria-labelledby="care-h"><div class="wrap split">
+    care = f'''<section class="section" aria-labelledby="care-h"><div class="wrap split">
 <div class="reveal">{eyebrow(t("Find Care", "케어 찾기", "ケアを探す"))}<h2 id="care-h" class="h2">{t("Find care in the language you think in", "생각하는 언어로 받는 돌봄", "考えるときの言葉で受けるケア")}</h2>
 <p class="lead" style="margin-top:1rem">{t("Clinical services are provided by the practitioner named on each profile. Choose a language to see who works in it.", "임상 서비스는 각 프로필에 표기된 치료사가 직접 제공합니다. 언어를 선택해 상담 가능한 치료사를 확인하세요.", "臨床サービスは、各プロフィールに記載されたセラピストが提供します。言語を選んで、対応できるセラピストをご覧ください。")}</p>
 <ul class="pills" aria-label="{t("Approaches", "치료 접근법", "アプローチ")}">{approaches}</ul>
 <p style="margin-top:1.6rem">{btn(t("See approaches and practitioners", "접근법과 치료사 보기", "アプローチとセラピストを見る"), u("/find-care/"), "dark")}</p></div>
 <div class="langcards">{lcards}</div></div></section>'''
 
-    sessions = f'''<section class="section" style="padding-top:0" id="sessions" aria-labelledby="sess-h"><div class="wrap">
+    sessions = f'''<section class="section" id="sessions" aria-labelledby="sess-h"><div class="wrap">
 <div class="sec-head reveal">{eyebrow(t("Programs & Events", "프로그램 · 행사", "プログラム・イベント"))}<h2 id="sess-h" class="h2">{t("Upcoming sessions", "예정된 세션", "開催予定のセッション")}</h2></div>
 <div class="reveal">{sessions_block(3, "sess-empty")}</div>
 <p style="margin-top:1.4rem"><a class="link-arrow" href="{u("/programs/")}">{t("Browse all programs", "전체 프로그램 보기", "すべてのプログラムを見る")}{icon("arrow-right")}</a></p></div></section>'''
@@ -143,7 +143,7 @@ def home():
 <p style="margin-top:1.4rem">{btn(t("Enquire about supervision", "슈퍼비전 문의", "スーパービジョンについて問い合わせる"), u("/contact/"), "dark")}</p></div>
 </div></div></div></section>'''
 
-    articles = f'''<section class="section" style="padding-top:0" data-blog-latest hidden aria-labelledby="art-h"><div class="wrap">
+    articles = f'''<section class="section" data-blog-latest hidden aria-labelledby="art-h"><div class="wrap">
 <div class="sec-head">{eyebrow(t("Blog", "블로그", "ブログ"))}<h2 id="art-h" class="h2">{t("Latest from the blog", "블로그 최신 글", "ブログの最新記事")}</h2></div>
 <div class="cards"></div>
 <p style="margin-top:1.4rem"><a class="link-arrow" href="{eu("/blog/")}">{t("Read the blog", "블로그 읽기", "ブログを読む")}{icon("arrow-right")}</a></p></div></section>'''
@@ -184,7 +184,7 @@ def about():
         ("EMDR", "Certification Candidate"),
     ]
     cert_html = "".join(f'<li><span>{a}</span><span>{b}</span></li>' for a, b in certs)
-    founder = f'''<section class="section" style="padding-top:0" id="founder" aria-labelledby="founder-h"><div class="wrap split">
+    founder = f'''<section class="section" id="founder" aria-labelledby="founder-h"><div class="wrap split">
 <div class="reveal">{eyebrow(t("Founder & Director", "설립자 · 디렉터", "創設者・ディレクター"))}{pic("emma", "Portrait of Emma Lim, Registered Psychotherapist", "4/5", "50% 22%")}</div>
 <div class="reveal stack" style="--i:1"><h2 id="founder-h" class="h2">Emma Lim, RP</h2>
 <p class="muted">{t("Registered Psychotherapist (CRPO) · Founder & Director", "공인 심리치료사 (CRPO) · 설립자 · 디렉터", "公認心理療法士（CRPO）・創設者・ディレクター")} · CRPO #008377</p>
@@ -198,14 +198,14 @@ def about():
 <div class="btn-row">{btn(t("Visit Emma's practice website", "Emma의 개인 상담실 웹사이트 방문", "Emma の個人プラクティスのウェブサイトへ"), PRIVATE_PRACTICE_URL, "dark", ext=True)}<a class="link-arrow" href="{u("/find-care/#emma-lim")}">{t("Practitioner profile", "치료사 프로필", "セラピストプロフィール")}{icon("arrow-right")}</a></div></div>
 </div></section>'''
 
-    team = f'''<section class="section" id="team" style="padding-top:0" aria-labelledby="team-h"><div class="wrap">
+    team = f'''<section class="section" id="team" aria-labelledby="team-h"><div class="wrap">
 <div class="sec-head reveal">{eyebrow(t("Team & Governance", "팀과 거버넌스", "チームとガバナンス"))}<h2 id="team-h" class="h2">{t("Who is behind the Centre", "센터를 이끄는 사람들", "センターを支える人びと")}</h2></div>
 <div class="grid-2 reveal">
 <div class="card"><h3>{t("Legal form", "법적 형태", "法人形態")}</h3><p>{t("IMRC is the operating name of Metta Mind Collective.", "IMRC는 Metta Mind Collective의 운영 명칭입니다.", "IMRCは Metta Mind Collective の運営名称です。")}</p><p class="small muted">{t("Year founded:", "설립 연도:", "設立年：")} 2026</p></div>
 <div class="card"><h3>{t("Leadership", "리더십", "リーダーシップ")}</h3><p>{t("Founder & Director: Emma Lim, RP. A Multicultural Community Advisory Committee is in formation.", "설립자·디렉터: Emma Lim, RP. 다문화 지역사회 자문위원회를 구성하고 있습니다.", "創設者・ディレクター：Emma Lim, RP。多文化コミュニティ諮問委員会を組成中です。")}</p><p class="small muted">{t("Team members are listed with their exact registered titles.", "팀원은 등록된 정확한 직함으로 소개합니다.", "チームメンバーは登録されている正確な肩書で紹介します。")}</p></div>
 </div></div></section>'''
 
-    partners = f'''<section class="section" id="partners" style="padding-top:0" aria-labelledby="partners-h"><div class="wrap">
+    partners = f'''<section class="section" id="partners" aria-labelledby="partners-h"><div class="wrap">
 <div class="sec-head reveal">{eyebrow(t("In solidarity", "연대", "連帯"))}<h2 id="partners-h" class="h2">{t("Partners in Solidarity", "연대하는 파트너", "連帯するパートナー")}</h2>
 <p class="lead">{t("We stand with newcomers, immigrants and refugees, neurodivergent people and their families, and caregivers.", "새로 오신 분, 이민자와 난민, 신경다양성 당사자와 그 가족, 돌봄제공자와 함께합니다.", "新しく来られた方、移民・難民、ニューロダイバージェントの方とそのご家族、ケアラーとともにあります。")}</p></div>
 <div class="grid-2 reveal">
@@ -251,7 +251,7 @@ def find_care():
              t("Caregiver support", "돌봄제공자 지원", "ケアラーへの支援"),
              t("Spiritual and existential concerns", "영적·실존적 고민", "スピリチュアルで実存的な悩み")]
     focus_html = "".join(f'<li>{f}</li>' for f in focus)
-    focus_sec = f'''<section class="section" id="focus" style="padding-top:0" aria-labelledby="focus-h"><div class="wrap split">
+    focus_sec = f'''<section class="section" id="focus" aria-labelledby="focus-h"><div class="wrap split">
 <div class="reveal">{eyebrow(t("Areas of Focus", "중점 분야", "重点分野"))}<h2 id="focus-h" class="h2">{t("What practitioners focus on", "치료사가 중점을 두는 분야", "セラピストが重点を置く分野")}</h2></div>
 <div class="reveal" style="--i:1"><ul class="checks">{focus_html}</ul><p class="small muted" style="margin-top:1rem">{t("Areas of focus appear on a profile only after the practitioner attests to verifiable training.", "중점 분야는 치료사가 검증 가능한 수련을 확인한 후에만 프로필에 표시됩니다.", "重点分野は、セラピストが検証可能な研修を申告した後にのみ、プロフィールに表示されます。")}</p>
 <p style="margin-top:1rem"><a class="link-arrow" href="{u("/programs/#all")}">{t("Prefer a group? See The IMRC Garden programs", "그룹을 원하시나요? The IMRC Garden 프로그램 보기", "グループをご希望ですか？ The IMRC Garden のプログラムを見る")}{icon("arrow-right")}</a></p></div>
@@ -302,7 +302,7 @@ def find_care():
         (t("Are scholarships available for supervision and training?", "수퍼비전·트레이닝 장학금이 있나요?", "スーパービジョンやトレーニングの奨学金はありますか？"), t("Yes. Scholarships are available for supervision and training. Get in touch and we will share how to apply.", "네, 수퍼비전과 트레이닝 장학금이 있습니다. 문의해 주시면 신청 방법을 안내해 드립니다.", "はい、スーパービジョンとトレーニングの奨学金があります。お問い合わせいただければ、申請方法をご案内します。")),
     ]
     acc = "".join(f'<details><summary>{q}</summary><div class="ans">{a}</div></details>' for q, a in faqs)
-    before = f'''<section class="section" id="before-you-start" aria-labelledby="bef-h" style="padding-top:0"><div class="wrap split">
+    before = f'''<section class="section" id="before-you-start" aria-labelledby="bef-h"><div class="wrap split">
 <div class="reveal">{eyebrow(t("Before you start", "시작하기 전에", "はじめる前に"))}<h2 id="bef-h" class="h2">{t("What to know before you start", "시작하기 전에 알아두세요", "はじめる前に知っておきたいこと")}</h2></div>
 <div class="acc reveal" style="--i:1">{acc}</div></div></section>
 '''
@@ -361,7 +361,7 @@ def programs():
 <p>{btn(t("Request a workshop for your organization", "우리 기관을 위한 워크숍 요청", "団体向けワークショップを依頼する"), u("/contact/"), "dark")}</p></div></div></section>'''
 
     filters = "".join(f'<button type="button" aria-pressed="false" data-f="{k}">{lbl}</button>' for k, lbl in (("online", t("Online", "온라인", "オンライン")), ("in-person", t("In person", "대면", "対面")), ("en", "English"), ("ko", "한국어"), ("ja", "日本語")))
-    calendar = f'''<section class="section" id="calendar" style="padding-top:0" aria-labelledby="cal-h"><div class="wrap">
+    calendar = f'''<section class="section" id="calendar" aria-labelledby="cal-h"><div class="wrap">
 <div class="sec-head reveal">{eyebrow(t("Calendar & Registration", "일정과 신청", "カレンダーと申し込み"))}<h2 id="cal-h" class="h2">{t("Upcoming sessions", "예정된 세션", "開催予定のセッション")}</h2></div>
 <div class="filters" role="group" aria-label="{t("Filter sessions", "세션 필터", "セッションの絞り込み")}" id="sess-filters" hidden>{filters}</div>
 <div class="reveal">{sessions_block(50, "cal-empty")}</div>
@@ -397,7 +397,7 @@ def contact():
 <button class="btn btn-dark" type="submit"><span>{t("Send message", "메시지 보내기", "送信する")}</span><span class="arr-wrap">{icon("arrow-right", "arr")}</span></button>
 <p class="form-status" role="status" aria-live="polite"></p>
 </form></div></section>
-<section class="section" style="padding-top:0"><div class="wrap"><div class="card card-sage" style="display:flex;flex-wrap:wrap;gap:1.2rem;justify-content:space-between;align-items:center"><div><h2 class="h3">{t("Looking for a practitioner?", "치료사를 찾고 계신가요?", "セラピストをお探しですか？")}</h2><p style="margin:.4rem 0 0">{t("Meet our invited practitioners and visit their websites.", "초대받은 치료사를 만나 보고 치료사의 웹사이트를 방문하세요.", "招待セラピストを知り、各セラピストのウェブサイトをご覧ください。")}</p></div>{btn(t("Find a Practitioner", "치료사 찾기", "セラピストを探す"), u("/find-care/#practitioners"), "find")}</div></div></section>'''
+<section class="section"><div class="wrap"><div class="card card-sage" style="display:flex;flex-wrap:wrap;gap:1.2rem;justify-content:space-between;align-items:center"><div><h2 class="h3">{t("Looking for a practitioner?", "치료사를 찾고 계신가요?", "セラピストをお探しですか？")}</h2><p style="margin:.4rem 0 0">{t("Meet our invited practitioners and visit their websites.", "초대받은 치료사를 만나 보고 치료사의 웹사이트를 방문하세요.", "招待セラピストを知り、各セラピストのウェブサイトをご覧ください。")}</p></div>{btn(t("Find a Practitioner", "치료사 찾기", "セラピストを探す"), u("/find-care/#practitioners"), "find")}</div></div></section>'''
     return path, page(path, t("Contact", "문의하기", "お問い合わせ"),
                       t("Contact IMRC with questions about programs, supervision, workshops or partnerships.", "프로그램, 슈퍼비전, 워크숍, 협력에 관해 IMRC에 문의하세요.", "プログラム、スーパービジョン、ワークショップ、連携についてのIMRCへのお問い合わせ。"),
                       hero + form, crumbs=[("Home", u("/")), ("Contact", u(path))])

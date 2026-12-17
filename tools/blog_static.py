@@ -172,10 +172,10 @@ def render_post(p, posts):
     author_url = "/author/emma-lim/" if name.startswith("Emma Lim") else ""
     rel_html = ""
     if related:
-        rel_html = (f'<section class="section" style="padding-top:0"><div class="wrap"><h2 class="h3" style="margin-bottom:1.2rem">Related posts</h2>'
+        rel_html = (f'<section class="section"><div class="wrap"><h2 class="h3" style="margin-bottom:1.2rem">Related posts</h2>'
                     f'<div class="bgrid">{cards_html(related, 3)}</div></div></section>')
     tag_html = ("<p class=\"btags\">" + "".join(f'<a class="tag" href="/blog/?tag={quote(t)}">{escape(t)}</a>' for t in tags) + "</p>") if tags else ""
-    body_html = f'''<section class="section" style="padding-top:clamp(32px,5vw,56px)"><div class="wrap-narrow">
+    body_html = f'''<section class="section"><div class="wrap-narrow">
 <p><a class="link-arrow" href="/blog/">{icon("arrow-right", "ic").replace("<svg ", '<svg style="transform:rotate(180deg)" ')} All posts</a></p>
 <article class="prose-blog" itemscope itemtype="https://schema.org/BlogPosting">
 <h1 class="h2" itemprop="headline" style="margin:1rem 0 1rem">{escape(title)}</h1>
