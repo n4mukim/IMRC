@@ -620,3 +620,10 @@ em.plain{font-style:normal;border:0;background:none;padding:0;color:var(--forest
 /* blog index: two posts per row (one column on phones) */
 #blog-grid{grid-template-columns:repeat(2,1fr)}
 @media(max-width:600px){#blog-grid{grid-template-columns:1fr}}
+/* blog posts never run past the screen: long words and links wrap, wide tables and code scroll inside the post */
+.blog-body,.prose-blog,#post-root,#post-hero-title{overflow-wrap:anywhere;word-break:normal;min-width:0;max-width:100%}
+.blog-body{max-width:min(70ch,100%)}
+.blog-body a{overflow-wrap:anywhere}
+.blog-body pre{max-width:100%;overflow-x:auto;white-space:pre-wrap}
+.blog-body table{display:block;max-width:100%;overflow-x:auto}
+.blog-body img,.blog-body video,.blog-body iframe{max-width:100%;height:auto}

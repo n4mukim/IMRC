@@ -403,7 +403,7 @@
       if (!p) { root.innerHTML = '<h1 class="h2">Post not found</h1><p>It may have been unpublished or the link may be wrong. <a class="link-arrow" href="/blog/">Back to the blog</a></p>'; return; }
       document.title = p.title + ' · IMRC Blog';
       $('#post-hero-title').textContent = p.title;
-      var body = sanitize(p.body || '');
+      var body = sanitize(p.body || '').replace(/&nbsp;|\u00a0/g, ' ');   // pasted text often carries non-breaking spaces that stop lines from wrapping
       root.innerHTML = (p.cover ? '<img class="post-cover" src="' + esc(p.cover) + '" alt="">' : '') +
         '<p class="meta">' + (/^Emma Lim/.test(p.byline || '') ? '<a href="/author/emma-lim/">' + esc(p.byline) + '</a>' : esc(p.byline || p.author_name || 'IMRC')) + ' · ' + esc(fmtDate(p.published_at)) + (p.edited_at ? ' · Updated ' + esc(fmtDate(p.edited_at)) : '') + '</p>' +
         '<div class="blog-body">' + body + '</div>' +

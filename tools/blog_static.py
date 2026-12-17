@@ -158,7 +158,7 @@ def render_post(p, posts):
     name = author.get("name") or "IMRC"
     cover = p.get("cover") if (p.get("cover") or "").startswith("https://") else None
     og_img = cover or DEFAULT_OG
-    body = sanitize_html(p.get("body", ""))
+    body = sanitize_html(p.get("body", "")).replace("&nbsp;", " ").replace("\u00a0", " ")   # non-breaking spaces from pasted text stop lines wrapping
     tags = p.get("tags") or []
     related = [x for x in posts if x["slug"] != slug and set(x.get("tags") or []) & set(tags)][:3]
 
