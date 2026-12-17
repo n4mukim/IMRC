@@ -169,7 +169,8 @@ def render_post(p, posts):
              f'<a href="https://www.linkedin.com/sharing/share-offsite/?url={share_url}" target="_blank" rel="noopener noreferrer">LinkedIn</a>'
              f'<a href="https://www.facebook.com/sharer/sharer.php?u={share_url}" target="_blank" rel="noopener noreferrer">Facebook</a>'
              f'<button type="button" class="chipbtn" data-copy="{escape(url, quote=True)}">Copy link</button></p>')
-    author_card = (f'<aside class="author-card"><strong>{escape(name)}</strong>'
+    author_url = "/author/emma-lim/" if name.startswith("Emma Lim") else ""
+    author_card = (f'<aside class="author-card"><strong>{("<a href=" + chr(34) + author_url + chr(34) + ">" + escape(name) + "</a>") if author_url else escape(name)}</strong>'
                    + (f'<br><span class="muted small">{escape(author["affiliation"])}</span>' if author.get("affiliation") else "")
                    + (f'<p class="small">{escape(author["bio"])}</p>' if author.get("bio") else "") + "</aside>")
     rel_html = ""
@@ -192,7 +193,7 @@ def render_post(p, posts):
     ld = [{
         "@context": "https://schema.org", "@type": "BlogPosting", "headline": title, "description": desc,
         "datePublished": p.get("published_at"), "dateModified": p.get("updated_at") or p.get("published_at"),
-        "author": {"@type": "Person", "name": name}, "image": abs_url(og_img), "mainEntityOfPage": url,
+        "author": ({"@type": "Person", "name": name, "url": abs_url("/author/emma-lim/")} if name.startswith("Emma Lim") else {"@type": "Person", "name": name}), "image": abs_url(og_img), "mainEntityOfPage": url,
         "publisher": {"@type": "Organization", "name": "IMRC", "logo": {"@type": "ImageObject", "url": BASE_URL + "/assets/logo-mark.png"}},
         "keywords": ", ".join(tags),
     }]

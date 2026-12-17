@@ -142,7 +142,7 @@ def nav_items():
         (t("About", "소개", "私たちについて"), u("/about/"), [
             (t("Mission & Intercultural Approach", "미션과 상호문화적 접근", "ミッションと異文化アプローチ"), u("/about/#mission")),
             (t("Team & Governance", "팀과 거버넌스", "チームとガバナンス"), u("/about/#team")),
-            (t("Partners & Funders", "협력 기관과 후원자", "パートナーと助成団体"), u("/about/#partners")),
+            (t("Partners in Solidarity", "연대하는 파트너", "連帯するパートナー"), u("/about/#partners")),
         ]),
         (t("Programs & Events", "프로그램 · 행사", "プログラム・イベント"), u("/programs/"), [
             (t("All Programs", "전체 프로그램", "すべてのプログラム"), u("/programs/#all")),
@@ -153,12 +153,13 @@ def nav_items():
         (t("Find Care", "케어 찾기", "ケアを探す"), u("/find-care/"), [
             (t("Approaches", "치료 접근법", "アプローチ"), u("/find-care/#approaches")),
             (t("Areas of Focus", "중점 분야", "重点分野"), u("/find-care/#focus")),
-            (t("Spiritual Care", "영성 돌봄", "スピリチュアルケア"), u("/find-care/#spiritual")),
+            (t("Spiritually Integrated Psychotherapy (SIP)", "영성 통합 심리치료 (SIP)", "スピリチュアル統合心理療法（SIP）"), u("/find-care/#sip")),
             (t("Practitioners", "치료사 목록", "セラピスト一覧"), u("/find-care/#practitioners")),
         ]),
         (t("For Professionals", "전문가를 위해", "専門職の方へ"), eu("/professionals/"), [
             (t("Clinical Supervision", "임상 슈퍼비전", "臨床スーパービジョン"), eu("/professionals/#supervision")),
             (t("Workshops & Consultation Groups", "워크숍과 자문 그룹", "ワークショップとコンサルテーショングループ"), eu("/professionals/#workshops")),
+            (t("Scholarships", "장학금", "奨学金"), eu("/professionals/#scholarships")),
         ]),
         (t("Blog", "블로그", "ブログ"), eu("/blog/"), [
             (t("Latest posts", "최신 글", "最新の記事"), eu("/blog/")),

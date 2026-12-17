@@ -532,3 +532,15 @@ em.plain{font-style:normal;border:0;background:none;padding:0;color:var(--forest
 .pcard.t-green::after,.pcard.t-blue::after,.pcard.t-yellow::after{background:linear-gradient(to top,rgba(0,25,12,.78),rgba(0,25,12,0) 62%),var(--tint-c)}
 .pcard.t-green .go,.pcard.t-blue .go,.pcard.t-yellow .go{background:var(--btn);color:#fff}
 .pcard.t-green .dot,.pcard.t-blue .dot,.pcard.t-yellow .dot{background:var(--btn);width:12px;height:12px;opacity:1}
+
+/* revision brief: hero growth line, SIP interest form, longer audience-card text */
+.hero .growth{margin:-1rem auto 2.2rem;max-width:46ch;font-size:clamp(1.05rem,1.6vw,1.25rem);font-weight:500;line-height:1.45;color:#fff}
+.hero .growth small{display:block;margin-top:.6rem;font-size:.9rem;font-weight:400;opacity:.88}
+.hero .btn-row{gap:10px}
+.pcards .pcard{aspect-ratio:3/4.4}
+.pcards .pcard p{font-size:.88rem;max-width:none}
+.sip-interest{margin-top:1.4rem}
+.sip-interest summary{list-style:none;cursor:pointer}
+.sip-interest summary::-webkit-details-marker{display:none}
+.sip-interest[open] summary{margin-bottom:1rem}
+.sip-interest .form{color:var(--ink-2);max-width:460px}

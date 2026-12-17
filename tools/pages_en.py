@@ -17,16 +17,20 @@ def professionals():
 <div class="reveal">{eyebrow("Clinical Supervision")}<h2 id="sup-h" class="h2">Supervision for clinicians</h2></div>
 <div class="reveal stack" style="--i:1"><p class="lead">Clinical supervision for Registered Psychotherapists (RP), Registered Psychotherapists (Qualifying) and other mental health clinicians, with an intercultural and spiritually attuned lens.</p>
 <p>Emma Lim, RP, is a certified clinical supervisor RP (Registered Psychotherapist) with over 30 years of clinical experience.</p>
-<dl class="defs"><dt>1:1 supervision</dt><dd>$180 CAD / 50 min, online, bi-weekly or monthly</dd><dt>Group consultation</dt><dd>$80–100 CAD / 90 min, 3–6 participants</dd><dt>Languages</dt><dd>English · 한국어 · 日本語</dd></dl>
+<dl class="defs"><dt>1:1 supervision</dt><dd>Online, bi-weekly or monthly</dd><dt>Group consultation</dt><dd>90 minutes, 3–6 participants</dd><dt>Languages</dt><dd>English · 한국어 · 日本語</dd><dt>Scholarships</dt><dd>Available for supervision and training</dd></dl>
 <p>{btn("Enquire about supervision", "/contact/", "dark")}</p></div></div></section>
 <section class="section" id="workshops" style="padding-top:0" aria-labelledby="ws-h"><div class="wrap split">
 <div class="reveal">{eyebrow("Workshops & Consultation Groups")}<h2 id="ws-h" class="h2">Workshops and consultation groups</h2></div>
 <div class="reveal stack" style="--i:1"><p class="lead">Professional workshops and peer consultation groups for therapists from diverse backgrounds. Registration for professional workshops uses Stripe checkout.</p>
 <div class="empty" id="ws-empty" style="grid-template-columns:1fr"><div><h3>No workshops are open for registration right now.</h3><p class="muted">Join the monthly newsletter to hear when new professional workshops open.</p></div>{newsletter_form("nl-ws")}</div>
 <div data-sessions data-limit="0"></div></div></div></section>
+<section class="section" id="scholarships" style="padding-top:0" aria-labelledby="sch-h"><div class="wrap split">
+<div class="reveal">{eyebrow("Scholarships")}<h2 id="sch-h" class="h2">Scholarships for supervision and training</h2></div>
+<div class="reveal stack" style="--i:1"><p class="lead">IMRC is a place for therapists to grow. Scholarships are available for CRPO supervision and training, so cost does not have to stand in the way.</p>
+<p>{btn("Ask about scholarships", "/contact/", "dark")}</p></div></div></section>
 <section class="section-tight" style="padding-top:0"><div class="wrap-narrow">{crisis_box()}</div></section>'''
-    return _wrap(path, "For Professionals", "Clinical supervision, workshops and consultation groups for RPs, RPs (Qualifying) and other mental health clinicians.",
-                 "Supervision and learning for <em>clinicians</em>", "Clinical supervision, workshops and consultation groups for therapists.", body, "For Professionals", "img8:50% 50%")
+    return _wrap(path, "For Professionals", "CRPO supervision, training, consultation groups and scholarships for RPs, RPs (Qualifying) and other mental health clinicians.",
+                 "Grow with us: supervision and learning for <em>clinicians</em>", "CRPO supervision, training, consultation groups and scholarships for therapists who practise mindfulness and care for community and nature.", body, "For Professionals", "img8:50% 50%")
 
 
 def _blog_page(path, title, desc, h1, lead, body, mode, pos="img2:50% 50%"):
@@ -234,15 +238,15 @@ def blog_write():
 
 
 FAQ_ITEMS = [
-    ("Who provides care?", "Clinical services are provided by the practitioner named on each profile. Emma Lim (registered as Eun Lim) is a Registered Psychotherapist, CRPO #008377, and a certified clinical supervisor, with over 30 years of clinical experience."),
+    ("Who provides care?", "Clinical services are provided by the practitioner named on each profile. Practitioners join IMRC by invitation. Emma Lim (registered as Eun Lim) is a Registered Psychotherapist, CRPO #008377, and a certified clinical supervisor, with over 30 years of clinical experience."),
     ("What languages are offered?", "Therapy is available in English, Korean and Japanese. Program delivery languages are listed on each program."),
-    ("What does psychotherapy cost?", "Individual sessions are $225 CAD for 50 minutes. Couples and family sessions are $325 CAD for 75 minutes. A limited number of sliding-scale spots are available. A complimentary 15-minute phone or video consultation is offered first."),
-    ("Is psychotherapy covered by insurance?", "Psychotherapy with an RP is not covered by OHIP. Many extended health benefit plans cover Registered Psychotherapists, so check your own plan. There is no direct billing: official receipts are issued through Jane App for reimbursement. [Confirm: no direct billing]"),
-    ("Is therapy online or in person?", "Secure video sessions are available across Ontario. In-person sessions take place at the Toronto office, by appointment on designated days. [Confirm office location: Toronto or Markham]"),
-    ("Do you see clients outside Ontario?", "Clients must be physically located in Ontario during sessions, under CRPO regulations."),
-    ("What is the cancellation policy?", "24 hours' notice is required. Late cancellations and no-shows are billed the full session fee."),
+    ("Is psychotherapy covered by OHIP or insurance?", "Psychotherapy with a Registered Psychotherapist is not covered by OHIP. Many extended health benefit plans do cover it, so check your plan. Direct billing is available for many insurers."),
+    ("Online or in person?", "Secure video sessions are available across Ontario. In-person availability depends on the practitioner, so check their website."),
+    ("What if I live outside Ontario?", "Clients must be physically located in Ontario during sessions, under CRPO regulations."),
+    ("How do I join a group program?", "Open the calendar on the Programs & Events page, choose a session and use its Register button. If no session is open, join the monthly newsletter and we will let you know when new ones are posted."),
+    ("Are scholarships available for supervision and training?", "Yes. Scholarships are available for supervision and training. Get in touch and we will share how to apply."),
     ("Is IMRC a crisis service?", "No. If you are in crisis, call or text 9-8-8 (Suicide Crisis Helpline), call 911, or go to the nearest hospital emergency department."),
-    ("Who handles complaints about Registered Psychotherapists?", "CRPO sets the rules for Registered Psychotherapists in Ontario and handles complaints."),
+    ("Who regulates Registered Psychotherapists?", "The College of Registered Psychotherapists of Ontario (CRPO) sets the rules for Registered Psychotherapists in Ontario and handles complaints."),
 ]
 
 
@@ -253,8 +257,8 @@ def faq():
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ_ITEMS if "[" not in a]}
     body = f'<section class="section"><div class="wrap-narrow"><div class="acc reveal">{acc}</div><div style="margin-top:2rem">{crisis_box()}</div></div></section>'
-    return _wrap(path, "FAQ", "Answers about fees, insurance, online or in-person sessions and languages at IMRC.", "Frequently asked <em>questions</em>",
-                 "Fees, insurance, online or in-person sessions, and languages.", body, "FAQ", "40% 50%", [ld])
+    return _wrap(path, "FAQ", "Answers about insurance, online or in-person sessions, group programs, scholarships and languages at IMRC.", "Frequently asked <em>questions</em>",
+                 "Insurance, online or in-person sessions, group programs, scholarships and languages.", body, "FAQ", "40% 50%", [ld])
 
 
 def privacy():
