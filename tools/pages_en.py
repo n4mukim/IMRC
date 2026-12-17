@@ -40,7 +40,15 @@ def _blog_page(path, title, desc, h1, lead, body, mode, pos="img2:50% 50%"):
 def blog():
     path = "/blog/"
     body = f'''<section class="section-tight"><div class="wrap"><div id="blog-demo" class="notice" hidden></div>
-<div class="btn-row" id="blog-auth" style="justify-content:flex-end"><a id="blog-signin-link" class="btn btn-line btn-sm" href="#blog-signin-wrap"><span>Sign in</span><span class="arr-wrap">{icon("arrow-right", "arr")}</span></a><button type="button" id="blog-signout-top" class="btn btn-line btn-sm" data-signout hidden><span>Sign out</span><span class="arr-wrap">{icon("arrow-right", "arr")}</span></button></div></div></section>
+<div class="btn-row" id="blog-auth" style="justify-content:flex-end"><a id="blog-signin-link" class="btn btn-line btn-sm" href="#blog-signin-wrap"><span>Sign in</span><span class="arr-wrap">{icon("arrow-right", "arr")}</span></a><button type="button" id="blog-signout-top" class="btn btn-line btn-sm" data-signout hidden><span>Sign out</span><span class="arr-wrap">{icon("arrow-right", "arr")}</span></button></div>
+<p id="blog-pending" hidden>Your account is signed in but is not set up to write yet. Please contact IMRC.</p>
+<div id="blog-signin-wrap" class="card card-sage" hidden style="max-width:460px;margin:1rem 0 0 auto"><form id="blog-signin" class="form" novalidate>
+<p class="small" style="margin:0"><strong>Sign in</strong></p>
+<div class="field"><label for="si-email">Email</label><input id="si-email" name="email" type="email" autocomplete="email" required></div>
+<div class="field"><label for="si-pw">Password</label><input id="si-pw" name="password" type="password" autocomplete="current-password"></div>
+<div class="btn-row"><button class="btn btn-dark" type="submit"><span>Sign in</span><span class="arr-wrap">{icon("arrow-right", "arr")}</span></button>
+<button class="btn btn-line" type="button" id="blog-magic"><span>Email me a sign-in link</span><span class="arr-wrap">{icon("mail", "arr")}</span></button></div>
+<p class="form-status" role="status" aria-live="polite"></p></form></div></div></section>
 <section class="section" aria-labelledby="posts-h"><div class="wrap">
 
 <div id="blog-mine" class="card reveal in" hidden style="margin-bottom:clamp(32px,5vw,56px)">
@@ -63,19 +71,6 @@ def blog():
 <div id="blog-empty" class="empty" hidden style="grid-template-columns:1fr"><div><h3>No posts yet.</h3><p class="muted">Published posts will appear here.</p></div></div>
 <div id="blog-pager" class="pager" hidden></div>
 
-<div class="card card-sage" style="margin-top:clamp(40px,6vw,72px)">
-<h2 class="h3">Write for IMRC</h2>
-<p id="blog-pending" hidden>Your account is signed in but is not set up to write yet. Please contact IMRC.</p>
-<div id="blog-signin-wrap" class="split split-even" style="margin-top:1rem;align-items:start">
-<div class="stack"><p class="muted" style="margin:0">Anyone can apply to write. A reviewer approves each author, and every post is reviewed before it goes live (trusted authors publish straight away).</p>
-<p style="margin:0">{btn("Apply to write", "/blog/join/", "dark")}</p></div>
-<form id="blog-signin" class="form" novalidate>
-<p class="small" style="margin:0"><strong>Already approved? Sign in.</strong></p>
-<div class="field"><label for="si-email">Email</label><input id="si-email" name="email" type="email" autocomplete="email" required></div>
-<div class="field"><label for="si-pw">Password</label><input id="si-pw" name="password" type="password" autocomplete="current-password"></div>
-<div class="btn-row"><button class="btn btn-dark" type="submit"><span>Sign in</span><span class="arr-wrap">{icon("arrow-right", "arr")}</span></button>
-<button class="btn btn-line" type="button" id="blog-magic"><span>Email me a sign-in link</span><span class="arr-wrap">{icon("mail", "arr")}</span></button></div>
-<p class="form-status" role="status" aria-live="polite"></p></form></div></div>
 </div></section>'''
     return _blog_page(path, "Blog", "Plain-language posts on culture, mental health and resilience from the IMRC community.", "The IMRC <em>blog</em>",
                       "Plain-language writing on culture, mental health and resilience.", body, "list")

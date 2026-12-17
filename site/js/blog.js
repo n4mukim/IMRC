@@ -344,7 +344,7 @@
         var staff = !!s && (s.role === 'reviewer' || s.role === 'admin');
         $('#blog-review-link').hidden = !staff;
         if (staff) api.listApplications('pending').then(function (a) { $('#blog-review-count').textContent = a.length; $('#blog-review-count').hidden = !a.length; }).catch(function () {});
-        $('#blog-signin').hidden = !!s;
+        $('#blog-signin-wrap').hidden = !!s || $('#blog-signin-wrap').dataset.open !== '1';
         $('#blog-signin-link').hidden = !!s; $('#blog-signout-top').hidden = !s;
         $('#blog-pending').hidden = !(s && !isWriter(s));
         if (isWriter(s)) {
@@ -376,6 +376,10 @@
     $('#drafts-list').addEventListener('click', function (e) {
       var b = e.target.closest('[data-delete]'); if (!b) return;
       if (confirm('Delete this draft? This cannot be undone.')) api.remove(b.dataset.delete).then(render).catch(function (err) { alert('Could not delete: ' + err.message); });
+    });
+    $('#blog-signin-link').addEventListener('click', function (e) {
+      e.preventDefault(); var w = $('#blog-signin-wrap'); w.dataset.open = w.hidden ? '1' : '0'; w.hidden = !w.hidden;
+      if (!w.hidden) $('#si-email').focus();
     });
     $('#blog-signin').addEventListener('submit', function (e) {
       e.preventDefault(); var f = e.target, st = $('.form-status', f);
