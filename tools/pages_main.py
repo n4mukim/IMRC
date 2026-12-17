@@ -46,7 +46,7 @@ def home():
     hero = f'''<section class="hero nature photo" style="--img:url(/img/img1.jpg);--pos:50% 60%" aria-labelledby="hero-title"><div class="hero-inner">
 <p class="hello"><span class="greet" lang="en" aria-hidden="true">Hello</span><span class="sr">Hello, 안녕하세요, こんにちは</span></p>
 <h1 id="hero-title" class="display">{t("Care that understands <em>where you come from</em>", "당신이 어디에서 왔는지 <em>이해하는 돌봄</em>", "あなたの<em>ルーツを理解する</em>ケア")}</h1>
-<p class="lead">{t("An intercultural and welcoming community designed for people who live across cultures.", "문화와 문화 사이를 살아가는 분들을 위해 만든, 상호문화적이고 따뜻하게 맞이하는 커뮤니티.", "文化のあいだで生きる人びとのために作られた、異文化に開かれた温かいコミュニティ。")}</p>
+<p class="lead">{t("An intercultural and welcoming community designed to help people who live across cultures.", "문화와 문화 사이를 살아가는 분들을 돕기 위해 만든, 상호문화적이고 따뜻하게 맞이하는 커뮤니티.", "文化のあいだで生きる人びとを支えるために作られた、異文化に開かれた温かいコミュニティ。")}</p>
 <div class="btn-row">{btn(t("Join a Program", "프로그램 참여", "プログラムに参加する"), u("/programs/#calendar"), "reg")}{btn(t("Grow with us", "함께 성장해요", "ともに成長しましょう"), eu("/professionals/"), "blue")}{btn(t("Find a Practitioner", "치료사 찾기", "セラピストを探す"), u("/find-care/#practitioners"), "find")}</div>
 </div></section>'''
 
