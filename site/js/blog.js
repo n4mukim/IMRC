@@ -204,7 +204,7 @@
       signOut: function () { return sb.auth.signOut(); },
       magicLink: function (email) {
         // shouldCreateUser:false => a link can only sign in an EXISTING account; new accounts must use the application form
-        return sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + '/blog/write/?new=1' } }).then(function () { /* same answer whether or not the address exists */ });
+        return sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + '/blog/' } }).then(function () { /* same answer whether or not the address exists */ });
       },
       signUp: function (d) {
         return sb.auth.signUp({ email: d.email, password: d.password, options: {
@@ -384,7 +384,7 @@
     $('#blog-signin').addEventListener('submit', function (e) {
       e.preventDefault(); var f = e.target, st = $('.form-status', f);
       if (!f.password.value) { st.textContent = 'Enter your password, or choose “Email me a sign-in link”.'; st.className = 'form-status show info'; return; }
-      api.signIn(f.email.value, f.password.value).then(function () { return api.session(); }).then(function (u) { if (isWriter(u)) { location.href = '/blog/write/?new=1'; return; } render(); }).catch(function (err) { st.textContent = err.message; st.className = 'form-status show info'; });
+      api.signIn(f.email.value, f.password.value).then(render).catch(function (err) { st.textContent = err.message; st.className = 'form-status show info'; });
     });
     $('#blog-magic').addEventListener('click', function () {
       var f = $('#blog-signin'), st = $('.form-status', f), em = f.email.value.trim();
