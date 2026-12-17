@@ -459,7 +459,7 @@
       api.upload(f, me.id).then(function (url) { cover = url; showCover(); mark(); say('Cover image set.', 'ok'); }).catch(function (err) { say(err.message, 'info'); });
     });
     $('#ed-cover-clear').addEventListener('click', function () { cover = ''; showCover(); mark(); });
-    function showCover() { var im = $('#ed-cover-img'); im.hidden = !cover; if (cover) im.src = cover; $('#ed-cover-clear').hidden = !cover; }
+    function showCover() { var im = $('#ed-cover-img'); im.hidden = !cover; if (cover) im.src = cover; $('#ed-cover-empty').hidden = !!cover; $('#ed-cover-btn-t').textContent = cover ? 'Replace cover photo' : 'Upload cover photo'; $('#ed-cover-clear').hidden = !cover; }
     $('#ed-title').addEventListener('input', function () { mark(); if (!slugTouched && mode !== 'published') $('#ed-slug').value = this.value.trim() ? slugify(this.value) : ''; });
     $('#ed-slug').addEventListener('input', function () { slugTouched = true; mark(); });
 

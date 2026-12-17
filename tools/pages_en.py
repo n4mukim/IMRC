@@ -186,6 +186,12 @@ def blog_write():
 <div class="notice" role="note">{icon("info")}<p>Follow IMRC’s advertising rules: no client stories (even anonymised), testimonials, promised results, comparisons or superlatives, and no personal health information. Use exact professional titles.</p></div>
 <div class="field" style="margin-top:1.2rem"><label for="ed-title">Title</label><input id="ed-title" maxlength="200" autocomplete="off"></div>
 
+<div class="cover-box" id="ed-cover-box"><span class="lbl" id="ed-cover-lbl">Cover photo</span>
+<div class="cover-drop"><img id="ed-cover-img" alt="" hidden><p class="cover-empty" id="ed-cover-empty">No cover photo yet. This image appears at the top of your post and on the blog page.</p></div>
+<div class="btn-row" style="margin-top:.8rem"><button type="button" class="btn btn-dark btn-sm" id="ed-cover-btn"><span id="ed-cover-btn-t">Upload cover photo</span><span class="arr-wrap">{icon("arrow-up-right", "arr")}</span></button>
+<button type="button" class="btn btn-line btn-sm" id="ed-cover-clear" hidden><span>Remove</span><span class="arr-wrap">{icon("x", "arr")}</span></button></div>
+<input id="ed-cover-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden><p class="hint">JPEG, PNG, WebP or GIF, up to 5 MB. A wide landscape photo works best.</p></div>
+
 <div class="field"><span class="lbl" id="ed-body-lbl">Post</span>
 <div id="ed-toolbar" class="toolbar" role="toolbar" aria-label="Formatting" aria-controls="ed-body">
 <select id="ed-fmt" aria-label="Text style"><option value="p">Paragraph</option><option value="h2">Heading</option><option value="h3">Subheading</option><option value="blockquote">Quote</option></select>
@@ -199,14 +205,10 @@ def blog_write():
 <div id="ed-preview-box" class="ed blog-body" hidden></div>
 <p class="small muted" id="ed-count" style="margin:.5rem 0 0"></p></div>
 
-<details id="ed-details" class="acc" style="margin:1rem 0"><summary>Post details (summary, topics, cover image, web address)</summary>
+<details id="ed-details" class="acc" style="margin:1rem 0"><summary>Post details (summary, topics, web address)</summary>
 <div class="stack" style="padding:0 0 1rem">
 <div class="field"><label for="ed-excerpt">Summary (shown on the blog page)</label><textarea id="ed-excerpt" maxlength="400" style="min-height:90px"></textarea><p class="hint">Leave blank to use the first lines of the post.</p></div>
 <div class="field"><label for="ed-tags">Topics</label><input id="ed-tags" placeholder="grief, culture, family"><p class="hint">Separate with commas. Up to 6.</p></div>
-<div class="field"><span class="lbl">Cover image</span><img id="ed-cover-img" alt="" hidden style="max-width:240px;margin-bottom:.6rem">
-<button type="button" class="btn btn-line btn-sm" id="ed-cover-btn"><span>Choose image</span><span class="arr-wrap">{icon("arrow-right", "arr")}</span></button>
-<button type="button" class="btn btn-line btn-sm" id="ed-cover-clear" hidden><span>Remove</span><span class="arr-wrap">{icon("x", "arr")}</span></button>
-<input id="ed-cover-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden><p class="hint">JPEG, PNG, WebP or GIF, up to 5 MB.</p></div>
 <div class="field"><label for="ed-slug">Web address</label><input id="ed-slug" autocomplete="off"><p class="hint">Lowercase letters, numbers and hyphens. Made from the title.</p></div>
 </div></details>
 
