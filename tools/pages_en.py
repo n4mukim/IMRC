@@ -28,7 +28,7 @@ def professionals():
 <div class="reveal">{eyebrow("Scholarships")}<h2 id="sch-h" class="h2">Scholarships for supervision and training</h2></div>
 <div class="reveal stack" style="--i:1"><p class="lead">IMRC is a place for therapists to grow. Scholarships are available for CRPO supervision and training, so cost does not have to stand in the way.</p>
 <p>{btn("Ask about scholarships", "/contact/", "dark")}</p></div></div></section>
-<section class="section-tight" style="padding-top:0"><div class="wrap-narrow">{crisis_box()}</div></section>'''
+'''
     return _wrap(path, "For Professionals", "CRPO supervision, training, consultation groups and scholarships for RPs, RPs (Qualifying) and other mental health clinicians.",
                  "Grow with us: supervision and learning for <em>clinicians</em>", "CRPO supervision, training, consultation groups and scholarships for therapists who practise mindfulness and care for community and nature.", body, "For Professionals", "img8:50% 50%")
 
@@ -258,7 +258,6 @@ FAQ_ITEMS = [
     ("What if I live outside Ontario?", "Clients must be physically located in Ontario during sessions, under CRPO regulations."),
     ("How do I join a group program?", "Open the calendar on the Programs & Events page, choose a session and use its Register button. If no session is open, join the monthly newsletter and we will let you know when new ones are posted."),
     ("Are scholarships available for supervision and training?", "Yes. Scholarships are available for supervision and training. Get in touch and we will share how to apply."),
-    ("Is IMRC a crisis service?", "No. If you are in crisis, call or text 9-8-8 (Suicide Crisis Helpline), call 911, or go to the nearest hospital emergency department."),
     ("Who regulates Registered Psychotherapists?", "The College of Registered Psychotherapists of Ontario (CRPO) sets the rules for Registered Psychotherapists in Ontario and handles complaints."),
 ]
 
@@ -269,7 +268,7 @@ def faq():
     acc = "".join(f'<details><summary>{q}</summary><div class="ans">{a.replace("[", "<mark class=todo lang=en>[").replace("]", "]</mark>")}</div></details>' for q, a in FAQ_ITEMS)
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ_ITEMS if "[" not in a]}
-    body = f'<section class="section"><div class="wrap-narrow"><div class="acc reveal">{acc}</div><div style="margin-top:2rem">{crisis_box()}</div></div></section>'
+    body = f'<section class="section"><div class="wrap-narrow"><div class="acc reveal">{acc}</div></div></section>'
     return _wrap(path, "FAQ", "Answers about insurance, online or in-person sessions, group programs, scholarships and languages at IMRC.", "Frequently asked <em>questions</em>",
                  "Insurance, online or in-person sessions, group programs, scholarships and languages.", body, "FAQ", "40% 50%", [ld])
 
@@ -293,7 +292,6 @@ def terms():
 <div class="notice">{icon("info")}<p><strong>Draft structure — needs legal review before launch.</strong></p></div>
 <h2>Operator</h2><p>Metta Mind Collective, operating as Intercultural Mental Health &amp; Resilience Research Centre (IMRC).</p>
 <h2>Educational content</h2><p>Articles are for education and are not a substitute for professional assessment or treatment.</p>
-<h2>Not a crisis service</h2><p>{crisis_text()}</p>
 <h2>Practitioner listings</h2><p>Practitioners are independent clinicians; IMRC does not employ, supervise, or assume liability for independent practices. {todo("[For legal review]")}</p>
 <h2>External services</h2><p>Appointments and clinical intake open on Jane App. Professional workshop payments use Stripe.</p></div></section>'''
     return _wrap(path, "Terms", "Terms of use for the IMRC website.", "Terms of <em>use</em>", "", body, "Terms", "50% 50%")

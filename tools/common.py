@@ -117,7 +117,7 @@ def crisis_text():
 
 
 def crisis_box():
-    return f'<div class="notice notice-crisis" role="note">{icon("phone")}<p>{crisis_text()}</p></div>'
+    return ""   # the "not a crisis service" notice has been removed from the site
 
 
 def page_hero(crumbs, h1, lead="", pos="30% 40%", actions=""):
@@ -241,7 +241,6 @@ def footer():
 {col(t("Care", "케어", "ケア"), 2)}
 {col(t("Professionals & blog", "전문가 · 블로그", "専門職・ブログ"), 3, 4)}
 </div>
-<div class="foot-crisis" role="note">{icon("phone")}<p>{crisis_text()}</p></div>
 <div class="foot-legal"><p>{legal}</p>
 <ul>
 <li><a href="{u("/contact/")}">{t("Contact", "문의하기", "お問い合わせ")}</a></li>

@@ -305,7 +305,7 @@ def find_care():
     before = f'''<section class="section" id="before-you-start" aria-labelledby="bef-h" style="padding-top:0"><div class="wrap split">
 <div class="reveal">{eyebrow(t("Before you start", "시작하기 전에", "はじめる前に"))}<h2 id="bef-h" class="h2">{t("What to know before you start", "시작하기 전에 알아두세요", "はじめる前に知っておきたいこと")}</h2></div>
 <div class="acc reveal" style="--i:1">{acc}</div></div></section>
-<section class="section-tight" style="padding-top:0"><div class="wrap-narrow">{crisis_box()}</div></section>'''
+'''
 
     person = {"@context": "https://schema.org", "@type": "Person", "name": "Emma Lim", "jobTitle": "Registered Psychotherapist",
               "knowsLanguage": ["en", "ko", "ja"], "worksFor": {"@type": "Organization", "name": "IMRC"}, "areaServed": "Ontario, Canada"}
@@ -385,7 +385,6 @@ def contact():
     form = f'''<section class="section"><div class="wrap split">
 <div class="reveal stack">{eyebrow(t("Send a message", "메시지 보내기", "メッセージを送る"))}<h2 class="h2">{t("How can we help?", "무엇을 도와드릴까요?", "どのようなご用件でしょうか？")}</h2>
 <div class="notice">{icon("info")}<p>{t("Please do not include personal medical or therapy details in this form. Clinical intake is handled by each practitioner.", "이 양식에 개인의 의료 정보나 상담 관련 내용을 적지 마세요. 임상 접수는 각 치료사가 직접 진행합니다.", "このフォームに、個人の医療情報やセラピーに関する詳細は記入しないでください。臨床の受付は、各セラピストが行います。")}</p></div>
-{crisis_box()}
 <ul class="stack" style="margin-top:1rem">
 <li style="display:flex;gap:.8rem">{icon("pin")}<span>{t("Toronto, Ontario · virtual sessions across Ontario", "온타리오주 토론토 · 온타리오 전역 화상 세션", "オンタリオ州トロント · オンタリオ全域でオンライン対応")}</span></li>
 <li style="display:flex;gap:.8rem">{icon("mail")}<span><a href="mailto:contact@culturalresilience.org">contact@culturalresilience.org</a></span></li></ul></div>
