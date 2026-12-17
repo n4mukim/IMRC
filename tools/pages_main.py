@@ -45,14 +45,9 @@ def home():
     path = "/"
     hero = f'''<section class="hero nature photo" style="--img:url(/img/img1.jpg);--pos:50% 60%" aria-labelledby="hero-title"><div class="hero-inner">
 <p class="hello"><span class="greet" lang="en" aria-hidden="true">Hello</span><span class="sr">Hello, 안녕하세요, こんにちは</span></p>
-<h1 id="hero-title" class="display">{t("Culturally attuned care for a <em>meaningful life</em>", "의미 있는 삶을 위한, <em>문화적으로 민감한</em> 돌봄", "意味のある人生のための、<em>文化に寄り添う</em>ケア")}</h1>
-<p class="lead">{t("An intercultural, anti-oppressive community for people whose lives cross cultures. Everyone is welcome, whatever your background, language, identity or beliefs.",
-                   "문화와 문화 사이를 살아가는 분들을 위한 상호문화적이고 반억압적인 커뮤니티. 배경, 언어, 정체성, 신념과 관계없이 누구나 환영합니다.",
-                   "文化のあいだで生きる人びとのための、異文化に開かれた反抑圧的なコミュニティ。背景、言語、アイデンティティ、信念を問わず、どなたも歓迎します。")}</p>
-<p class="growth">{t("Care for community and nature. Practise mindfulness. Tend the spirit. Here is a place you can grow.",
-                     "공동체와 자연을 돌보고, 마인드풀니스를 수련하고, 영성을 가꾸는 곳. 여기서 성장할 수 있어요.",
-                     "コミュニティと自然を大切にし、マインドフルネスを実践し、スピリットを育む。ここは、あなたが成長できる場所です。")}<small>{t("Supervision, training and scholarships for therapists.", "치료사를 위한 수퍼비전, 트레이닝, 장학금", "セラピストのためのスーパービジョン、トレーニング、奨学金")}</small></p>
-<div class="btn-row">{btn(t("Join a Program", "프로그램 참여", "プログラムに参加する"), u("/programs/#calendar"), "reg")}{btn(t("Grow With Us: Supervision & Training", "함께 성장하기: 수퍼비전·트레이닝", "ともに成長する：スーパービジョン・トレーニング"), eu("/professionals/"), "blue")}{btn(t("Find a Practitioner", "치료사 찾기", "セラピストを探す"), u("/find-care/#practitioners"), "find")}</div>
+<h1 id="hero-title" class="display">{t("Care that knows <em>where you come from</em>", "당신이 어디에서 왔는지 <em>아는 돌봄</em>", "あなたの<em>ルーツを知る</em>ケア")}</h1>
+<p class="lead">{t("An intercultural, anti-oppressive community for people whose lives cross cultures.", "문화와 문화 사이를 살아가는 분들을 위한 상호문화적이고 반억압적인 커뮤니티.", "文化のあいだで生きる人びとのための、異文化に開かれた反抑圧的なコミュニティ。")}</p>
+<div class="btn-row">{btn(t("Join a Program", "프로그램 참여", "プログラムに参加する"), u("/programs/#calendar"), "reg")}{btn(t("Grow with us", "함께 성장해요", "ともに成長しましょう"), eu("/professionals/"), "blue")}{btn(t("Find a Practitioner", "치료사 찾기", "セラピストを探す"), u("/find-care/#practitioners"), "find")}</div>
 </div></section>'''
 
     intro = f'''<section class="section" aria-labelledby="intro-h" style="padding-bottom:clamp(40px,6vw,80px)"><div class="wrap center">
@@ -62,7 +57,7 @@ def home():
                    "文化に配慮した心理療法、コミュニティプログラム、臨床スーパービジョン、多様な背景を持つセラピストのための専門トレーニングを、ひとつにつなぎます。")}</p></div>
 <div class="pcards" role="list" aria-label="{t("Choose your path", "나에게 맞는 길 찾기", "目的から選ぶ")}">
 <a class="pcard t-green reveal" style="--img:url(/img/img2.jpg)" role="listitem" href="{u("/programs/")}"><span class="dot"></span><span class="who">{t("For people seeking support", "지원이 필요한 분", "サポートを探している方")}</span><h3>{t("I'm looking for support", "지원이 필요해요", "サポートを探しています")}</h3><p>{t("Join a group program, or find a practitioner who works in your language.", "그룹 프로그램에 참여하거나, 사용하시는 언어로 상담하는 치료사를 찾아보세요.", "グループプログラムに参加する、またはお使いの言語で対応できるセラピストを探せます。")}</p><span class="go">{icon("arrow-right")}</span></a>
-<a class="pcard t-blue reveal" style="--i:1;--img:url(/img/img7.jpg)" role="listitem" href="{eu("/professionals/")}"><span class="dot"></span><span class="who">{t("For clinicians", "임상가", "臨床家の方")}</span><h3>{t("Grow with us", "함께 성장해요", "ともに成長しましょう")}</h3><p>{t("CRPO supervision, training and consultation groups for therapists who practise mindfulness and care for community and nature. Scholarships available.", "마인드풀니스를 수련하고 공동체와 자연을 돌보는 치료사를 위한 CRPO 수퍼비전, 트레이닝, 자문 그룹. 장학금이 있습니다.", "マインドフルネスを実践し、コミュニティと自然を大切にするセラピストのための、CRPOスーパービジョン、トレーニング、コンサルテーショングループ。奨学金あり。")}</p><span class="go">{icon("arrow-right")}</span></a>
+<a class="pcard t-blue reveal" style="--i:1;--img:url(/img/img7.jpg)" role="listitem" href="{eu("/professionals/")}"><span class="dot"></span><span class="who">{t("For clinicians", "임상가", "臨床家の方")}</span><h3>{t("Grow with us", "함께 성장해요", "ともに成長しましょう")}</h3><p>{t("Supervision, training and scholarships for therapists.", "치료사를 위한 수퍼비전, 트레이닝, 장학금.", "セラピストのためのスーパービジョン、トレーニング、奨学金。")}</p><span class="go">{icon("arrow-right")}</span></a>
 <a class="pcard t-yellow reveal" style="--i:2;--img:url(/img/img8.jpg)" role="listitem" href="{u("/about/#partners")}"><span class="dot"></span><span class="who">{t("In solidarity", "연대", "連帯")}</span><h3>{t("Partners in Solidarity", "연대하는 파트너", "連帯するパートナー")}</h3><p>{t("We stand with newcomers, immigrants and refugees, neurodivergent people and their families, and caregivers. Join our invited referral network, or support our work as a funder.", "새로 오신 분, 이민자와 난민, 신경다양성 당사자와 그 가족, 돌봄제공자와 함께합니다. 초대로 이어지는 리퍼럴 네트워크에 참여하시거나, 후원자로서 저희 활동을 응원해 주세요.", "新しく来られた方、移民・難民、ニューロダイバージェントの方とそのご家族、ケアラーとともにあります。招待制の紹介ネットワークに参加するか、助成者として私たちの活動を支えてください。")}</p><span class="go">{icon("arrow-right")}</span></a>
 </div></div></section>
 <section class="stats reveal" aria-label="{t("At a glance", "한눈에 보기", "ひと目でわかるIMRC")}">
@@ -89,11 +84,10 @@ def home():
         (t("Therapy", "심리치료", "心理療法"), t("Culturally responsive psychotherapy", "문화적으로 민감한 심리치료", "文化に配慮した心理療法"), t("In English, Korean and Japanese.", "영어, 한국어, 일본어로 진행합니다.", "英語・韓国語・日本語で対応します。"), "img4:50% 50%", u("/find-care/")),
         ("SIP", t("Spiritually integrated psychotherapy", "영성 통합 심리치료", "スピリチュアル統合心理療法"), t("Respects your values and religion.", "가치관과 종교를 존중합니다.", "あなたの価値観や宗教を尊重します。"), "img5:50% 50%", u("/find-care/#sip")),
         (t("Community", "커뮤니티", "コミュニティ"), t("Programs and workshops", "프로그램과 워크숍", "プログラムとワークショップ"), t("Public mental health workshops and community support.", "공개 정신건강 워크숍과 지역사회 지원.", "一般向けメンタルヘルスワークショップと地域サポート。"), "img1:50% 50%", u("/programs/")),
-        (t("Professionals", "전문가", "専門職"), t("Supervision, training and scholarships", "수퍼비전, 트레이닝, 장학금", "スーパービジョン、トレーニング、奨学金"), t("CRPO supervision for therapists from diverse backgrounds.", "다양한 배경의 치료사를 위한 CRPO 수퍼비전.", "多様な背景を持つセラピストのためのCRPOスーパービジョン。"), "img8:50% 50%", eu("/professionals/")),
     ]
     # circle colour follows who the offer is for: green = people seeking support, blue = clinicians
-    ocol = ["#00A64F", "#00A64F", "#00A64F", "#0E7DC2"]
-    olab = ["#007D3B", "#007D3B", "#007D3B", "#0B6AA6"]
+    ocol = ["#00A64F", "#00A64F", "#00A64F"]
+    olab = ["#007D3B", "#007D3B", "#007D3B"]
     opos = ["8% 20%", "55% 0%", "100% 70%", "40% 100%"]
     more = t("Learn more", "자세히 보기", "詳しく見る")
     ocards = "".join(
@@ -106,7 +100,8 @@ def home():
 <p class="lead">{t("We offer therapy and community programs, and we train the therapists who provide them. Compassion, respect for nature and commitment to community guide everything we do.",
                    "치료와 지역사회 프로그램을 제공하고, 이를 이끄는 치료사를 길러냅니다. 자비, 자연에 대한 존중, 공동체에 대한 헌신이 우리의 모든 활동을 이끕니다.",
                    "セラピーと地域のプログラムを提供し、それを担うセラピストを育てています。思いやり、自然への敬意、コミュニティへの献身が、私たちの活動の土台です。")}</p></div>
-<div class="ocards" role="list" aria-label="{t("What we offer", "제공하는 것", "提供するもの")}">{ocards}</div></div></section>'''
+<div class="ocards" role="list" aria-label="{t("What we offer", "제공하는 것", "提供するもの")}">{ocards}</div>
+<p class="for-therapists reveal">{t("Care for community and nature. Practise mindfulness. Tend the spirit. Here is a place you can grow.", "공동체와 자연을 돌보고, 마인드풀니스를 수련하고, 영성을 가꾸는 곳. 여기서 성장할 수 있어요.", "コミュニティと自然を大切にし、マインドフルネスを実践し、スピリットを育む。ここは、あなたが成長できる場所です。")} <a class="link-arrow" href="{eu("/professionals/")}">{t("For therapists", "치료사를 위해", "セラピストの方へ")}{icon("arrow-right")}</a></p></div></section>'''
 
     quote = f'''<section class="section quote" style="--img:url(/img/img3.jpg)" aria-label="{t("A thought that guides our work", "우리가 마음에 두는 문장", "私たちが大切にしている言葉")}"><div class="wrap reveal"><figure style="margin:0"><blockquote lang="en"><p style="margin:0">“The universe is a communion of subjects, not a collection of objects.”</p></blockquote>
 <figcaption>Thomas Berry{'<span class="trans" lang="ko">“우주는 대상들의 집합이 아니라 주체들의 친교입니다.” (참고용 번역)</span>' if L() == "ko" else ''}{'<span class="trans" lang="ja">「宇宙は対象の寄せ集めではなく、主体どうしの交わりである。」（参考訳）</span>' if L() == "ja" else ''}</figcaption></figure></div></section>'''
