@@ -627,3 +627,5 @@ em.plain{font-style:normal;border:0;background:none;padding:0;color:var(--forest
 .blog-body pre{max-width:100%;overflow-x:auto;white-space:pre-wrap}
 .blog-body table{display:block;max-width:100%;overflow-x:auto}
 .blog-body img,.blog-body video,.blog-body iframe{max-width:100%;height:auto}
+/* post text spans the same width as the cover image */
+.prose-blog .blog-body,#post-root .blog-body{max-width:100%}
