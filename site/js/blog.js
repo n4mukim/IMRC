@@ -102,6 +102,7 @@
         this._audit({ kind: 'post', actor_name: me.name, subject: p.title, action: p.status === 'published' ? 'auto_publish' : 'submit', note: '', post_id: p.id }); return Promise.resolve(p.status);
       },
       remove: function (id) { store(load().filter(function (x) { return !(x.id === id && x.status === 'draft'); })); return Promise.resolve(); },
+      removeAny: function (id) { store(load().filter(function (x) { return x.id !== id; })); return Promise.resolve(); },
       editPublished: function (id, f) {
         var a = load(), p = a.filter(function (x) { return x.id === id; })[0];
         if (!p || p.status !== 'published') return Promise.reject(new Error('Only published posts are edited this way.'));
@@ -258,6 +259,7 @@
         row.author_id = uid; return sb.from('posts').insert(row).select(cols).single().then(fail).then(norm);
       },
       remove: function (id) { return sb.from('posts').delete().eq('id', id).eq('status', 'draft').then(fail); },
+      removeAny: function (id) { return sb.from('posts').delete().eq('id', id).select('id').then(fail).then(function (r) { if (!r || !r.length) throw new Error('The post was not deleted. Your account may not be allowed to delete it.'); }); },
       editPublished: function (id, f) { return sb.rpc('edit_published_post', { p_post: id, p_title: f.title, p_excerpt: f.excerpt, p_body: f.body, p_cover: f.cover || null, p_tags: f.tags }).then(fail); },
       getOpenRevision: function (postId) {
         return sb.from('post_revisions').select('id,title,excerpt,body,cover_image_url,tags,status,reviewer_note').eq('post_id', postId).in('status', ['pending_review', 'changes_requested']).maybeSingle().then(fail)
@@ -508,6 +510,11 @@
 
     $('#ed-draft').addEventListener('click', primarySave);
     $('#ed-save-edit').addEventListener('click', saveEdit);
+    $('#ed-delete').addEventListener('click', function () {
+      if (!postId || !confirm('Delete this post permanently? It will be removed from the blog and this cannot be undone.')) return;
+      say('Deleting…', 'info'); dirty = false;
+      api.removeAny(postId).then(function () { say('Post deleted.', 'ok'); setTimeout(function () { location.href = '/blog/dashboard/'; }, 900); }).catch(function (err) { say(err.message, 'info'); });
+    });
     $('#ed-preview').addEventListener('click', function () {
       var box = $('#ed-preview-box'), on = box.hidden; box.hidden = !on; ed.hidden = on; $('#ed-toolbar').hidden = on; this.firstChild.textContent = on ? 'Back to editing' : 'Preview';
       if (on) box.innerHTML = '<h2 class="h2">' + esc($('#ed-title').value || 'Untitled') + '</h2><div class="blog-body">' + sanitize(ed.innerHTML) + '</div>';
@@ -581,7 +588,7 @@
           loaded = p;
           if (p.status === 'draft' || p.status === 'changes_requested') { mode = 'draft'; fill(p); stamp('Saved'); if (p.reviewer_note) say('Reviewer note: ' + p.reviewer_note, 'info'); return; }
           if (p.status === 'published') {
-            mode = 'published'; fill(p); $('#ed-slug').disabled = true; $('#ed-mode-published').hidden = false; $('#ed-draft').hidden = true; $('#ed-upload').hidden = true; $('#ed-save-edit').hidden = false;
+            mode = 'published'; fill(p); $('#ed-slug').disabled = true; $('#ed-mode-published').hidden = false; $('#ed-draft').hidden = true; $('#ed-upload').hidden = true; $('#ed-save-edit').hidden = false; $('#ed-delete-wrap').hidden = false;
             var trusted = me.role === 'trusted_author' || me.role === 'admin';
             $('#ed-mode-published p').textContent = trusted ? 'You are editing a published post. As a trusted author, your changes go live as soon as you save.' : 'You are editing a published post. The live version stays up until a reviewer approves your changes.';
             stamp('Live post');

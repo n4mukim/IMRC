@@ -220,6 +220,8 @@ def blog_write():
 <p id="ed-saved" class="small muted" aria-live="off" style="margin:.6rem 0 0"></p>
 <p class="small muted" style="margin-top:.3rem">Drafts save automatically a few seconds after you stop typing. “Upload post” checks your post, then sends it live if you are a trusted author, or to a reviewer if not.</p>
 <p id="ed-status" class="form-status" role="status" aria-live="polite"></p>
+<div id="ed-delete-wrap" class="card" hidden style="margin-top:2rem"><h2 class="h3">Delete this post</h2><p class="muted">This removes the post from the blog for good. It cannot be undone.</p>
+<button type="button" class="btn btn-line" id="ed-delete" style="color:var(--err);border-color:var(--err)"><span>Delete post</span><span class="arr-wrap">{icon("x", "arr")}</span></button></div>
 </form>
 
 <div id="ed-readonly" class="card" hidden><h1 class="h2" id="ro-title" style="margin-bottom:.6rem"></h1>
