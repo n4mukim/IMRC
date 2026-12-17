@@ -170,9 +170,6 @@ def render_post(p, posts):
              f'<a href="https://www.facebook.com/sharer/sharer.php?u={share_url}" target="_blank" rel="noopener noreferrer">Facebook</a>'
              f'<button type="button" class="chipbtn" data-copy="{escape(url, quote=True)}">Copy link</button></p>')
     author_url = "/author/emma-lim/" if name.startswith("Emma Lim") else ""
-    author_card = (f'<aside class="author-card"><strong>{("<a href=" + chr(34) + author_url + chr(34) + ">" + escape(name) + "</a>") if author_url else escape(name)}</strong>'
-                   + (f'<br><span class="muted small">{escape(author["affiliation"])}</span>' if author.get("affiliation") else "")
-                   + (f'<p class="small">{escape(author["bio"])}</p>' if author.get("bio") else "") + "</aside>")
     rel_html = ""
     if related:
         rel_html = (f'<section class="section" style="padding-top:0"><div class="wrap"><h2 class="h3" style="margin-bottom:1.2rem">Related posts</h2>'
@@ -182,10 +179,10 @@ def render_post(p, posts):
 <p><a class="link-arrow" href="/blog/">{icon("arrow-right", "ic").replace("<svg ", '<svg style="transform:rotate(180deg)" ')} All posts</a></p>
 <article class="prose-blog" itemscope itemtype="https://schema.org/BlogPosting">
 <h1 class="h2" itemprop="headline" style="margin:1rem 0 1rem">{escape(title)}</h1>
-<p class="meta"><span itemprop="author">{escape(name)}</span> · <time datetime="{escape(p.get("published_at", ""))}" itemprop="datePublished">{escape(fmt_date(p.get("published_at", "")))}</time>{(" · Updated " + escape(fmt_date(p["edited_at"]))) if p.get("edited_at") else ""} · {reading_minutes(p)} min read</p>
+<p class="meta"><span itemprop="author">{(f'<a href="{author_url}">{escape(name)}</a>') if author_url else escape(name)}</span> · <time datetime="{escape(p.get("published_at", ""))}" itemprop="datePublished">{escape(fmt_date(p.get("published_at", "")))}</time>{(" · Updated " + escape(fmt_date(p["edited_at"]))) if p.get("edited_at") else ""} · {reading_minutes(p)} min read</p>
 {f'<img class="post-cover" src="{escape(cover, quote=True)}" alt="">' if cover else ""}
 <div class="blog-body" itemprop="articleBody">{body}</div>
-{tag_html}{author_card}
+{tag_html}
 <p class="notice" role="note">This post is for education and is not a substitute for professional assessment or treatment. Views are the author’s own.</p>
 {share}
 </article></div></section>{rel_html}'''

@@ -401,10 +401,10 @@
       $('#post-hero-title').textContent = p.title;
       var body = sanitize(p.body || '');
       root.innerHTML = (p.cover ? '<img class="post-cover" src="' + esc(p.cover) + '" alt="">' : '') +
-        '<p class="meta">' + esc(p.byline || p.author_name || 'IMRC') + ' · ' + esc(fmtDate(p.published_at)) + (p.edited_at ? ' · Updated ' + esc(fmtDate(p.edited_at)) : '') + '</p>' +
+        '<p class="meta">' + (/^Emma Lim/.test(p.byline || '') ? '<a href="/author/emma-lim/">' + esc(p.byline) + '</a>' : esc(p.byline || p.author_name || 'IMRC')) + ' · ' + esc(fmtDate(p.published_at)) + (p.edited_at ? ' · Updated ' + esc(fmtDate(p.edited_at)) : '') + '</p>' +
         '<div class="blog-body">' + body + '</div>' +
         (p.tags && p.tags.length ? '<p class="btags">' + p.tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</p>' : '') +
-        '<aside class="author-card"><strong>' + esc(p.byline || p.author_name || 'IMRC') + '</strong>' + (p.author_affiliation ? '<br><span class="muted small">' + esc(p.author_affiliation) + '</span>' : '') + (p.author_bio ? '<p class="small">' + esc(p.author_bio) + '</p>' : '') + '</aside>' +
+
         '<p class="notice" role="note">This post is for education and is not a substitute for professional assessment or treatment. Views are the author’s own.</p>' +
         '<p><button type="button" class="btn btn-line btn-sm" id="copy-link" style="padding-right:1.1rem"><span>Copy link</span></button></p>';
       $('#copy-link').addEventListener('click', function () { navigator.clipboard && navigator.clipboard.writeText(location.href); this.firstChild.textContent = 'Link copied'; });
