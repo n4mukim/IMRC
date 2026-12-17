@@ -405,7 +405,6 @@
         '<div class="blog-body">' + body + '</div>' +
         (p.tags && p.tags.length ? '<p class="btags">' + p.tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</p>' : '') +
 
-        '<p class="notice" role="note">This post is for education and is not a substitute for professional assessment or treatment. Views are the author’s own.</p>' +
         '<p><button type="button" class="btn btn-line btn-sm" id="copy-link" style="padding-right:1.1rem"><span>Copy link</span></button></p>';
       $('#copy-link').addEventListener('click', function () { navigator.clipboard && navigator.clipboard.writeText(location.href); this.firstChild.textContent = 'Link copied'; });
       api.listPublished().then(function (all) {

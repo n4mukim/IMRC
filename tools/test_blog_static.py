@@ -61,7 +61,7 @@ class Pages(unittest.TestCase):
         for frag in ('<title>Grief across cultures · IMRC</title>', 'rel="canonical" href="https://culturalresilience.org/blog/grief-across-cultures/"',
                      'property="og:type" content="article"', 'property="og:image" content="https://cdn.test/cover.webp"',
                      'content="How mourning differs."', "article:published_time", '"@type": "BlogPosting"', "BreadcrumbList", "<h1 ", "min read",
-                     "not a substitute for professional assessment", "linkedin.com/sharing"):
+                     "linkedin.com/sharing"):
             self.assertIn(frag, html, frag)
         self.assertNotIn("noindex", html)
 

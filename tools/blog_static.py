@@ -183,7 +183,6 @@ def render_post(p, posts):
 {f'<img class="post-cover" src="{escape(cover, quote=True)}" alt="">' if cover else ""}
 <div class="blog-body" itemprop="articleBody">{body}</div>
 {tag_html}
-<p class="notice" role="note">This post is for education and is not a substitute for professional assessment or treatment. Views are the author’s own.</p>
 {share}
 </article></div></section>{rel_html}'''
 
