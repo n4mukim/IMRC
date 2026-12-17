@@ -140,15 +140,15 @@ def page_hero(crumbs, h1, lead="", pos="30% 40%", actions=""):
 def nav_items():
     return [
         (t("About", "소개", "私たちについて"), u("/about/"), [
-            (t("Mission & Intercultural Approach", "미션과 상호문화적 접근", "ミッションと異文化アプローチ"), u("/about/#mission")),
-            (t("Team & Governance", "팀과 거버넌스", "チームとガバナンス"), u("/about/#team")),
-            (t("Partners in Solidarity", "연대하는 파트너", "連帯するパートナー"), u("/about/#partners")),
+            (t("Mission", "미션", "ミッション"), u("/about/#mission")),
+            (t("Who We Are", "우리는 누구인가요", "私たちについて知る"), u("/about/#team")),
+            (t("Who We Serve", "우리가 함께하는 사람들", "私たちが支える人びと"), u("/about/#partners")),
         ]),
-        (t("Programs & Events", "프로그램 · 행사", "プログラム・イベント"), u("/programs/"), [
+        (t("Programs", "프로그램", "プログラム"), u("/programs/"), [
             (t("All Programs", "전체 프로그램", "すべてのプログラム"), u("/programs/#all")),
-            (t("Flagship: Cancer, Spirituality & Resilience", "대표 프로젝트: 암, 영성과 회복탄력성", "代表プロジェクト：がん、スピリチュアリティとレジリエンス"), u("/programs/#flagship")),
+            (t("Flagship Project", "대표 프로젝트", "代表プロジェクト"), u("/programs/#flagship")),
             (t("Community Mental Health 101", "지역사회 정신건강 101", "コミュニティ・メンタルヘルス入門"), u("/programs/#cmh101")),
-            (t("Calendar & Registration", "일정과 신청", "カレンダーと申し込み"), u("/programs/#calendar")),
+            (t("Program Information", "프로그램 안내", "プログラム情報"), u("/programs/#calendar")),
         ]),
         (t("Find Care", "케어 찾기", "ケアを探す"), u("/find-care/"), [
             (t("Approaches", "치료 접근법", "アプローチ"), u("/find-care/#approaches")),
@@ -158,7 +158,7 @@ def nav_items():
         ]),
         (t("For Professionals", "전문가를 위해", "専門職の方へ"), eu("/professionals/"), [
             (t("Clinical Supervision", "임상 슈퍼비전", "臨床スーパービジョン"), eu("/professionals/#supervision")),
-            (t("Workshops & Consultation Groups", "워크숍과 자문 그룹", "ワークショップとコンサルテーショングループ"), eu("/professionals/#workshops")),
+            (t("Workshops & Consultation", "워크숍과 자문", "ワークショップとコンサルテーション"), eu("/professionals/#workshops")),
             (t("Scholarships", "장학금", "奨学金"), eu("/professionals/#scholarships")),
         ]),
         (t("Blog", "블로그", "ブログ"), eu("/blog/"), []),
