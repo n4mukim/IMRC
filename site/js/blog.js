@@ -562,10 +562,13 @@
     $('#dlg-back').addEventListener('click', function () { dlg.close(); });
     $('#dlg-go').addEventListener('click', function () {
       if (!updateDlg()) return; dlg.close(); clearTimeout(timer);
-      saveDraft(false).then(function (r) { return api.submit(r.id); }).then(function (st) {
+      var saved = null;
+      saveDraft(false).then(function (r) { saved = r; return api.submit(r.id); }).then(function (st) {
         dirty = false; mode = 'done'; localStorage.removeItem('imrc_blog_autosave');
-        say(st === 'published' ? 'Your post is live.' : 'Submitted. A reviewer will check it before it goes live.', 'ok');
-        setTimeout(function () { location.href = '/blog/dashboard/'; }, 1400);
+        say(st === 'published' ? 'Your post is live. Opening it as visitors see it…' : 'Submitted. A reviewer will check it before it goes live.', 'ok');
+        // a live post opens in the public view; a post sent to review goes to the dashboard
+        var dest = st === 'published' && saved && saved.slug ? '/blog/post/?slug=' + encodeURIComponent(saved.slug) : '/blog/dashboard/';
+        setTimeout(function () { location.href = dest; }, 1400);
       }).catch(function (err) { if (err && err.message) say('Could not upload: ' + friendly(err), 'info'); });
     });
 
