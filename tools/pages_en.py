@@ -72,8 +72,9 @@ def blog():
 <div id="blog-pager" class="pager" hidden></div>
 
 </div></section>'''
-    return _blog_page(path, "Blog", "Plain-language posts on culture, mental health and resilience from the IMRC community.", "The IMRC <em>blog</em>",
-                      "Plain-language writing on culture, mental health and resilience.", body, "list")
+    head = '<section class="plain-head"><div class="wrap"><h1>The IMRC <em>blog</em></h1></div></section>'
+    return path, page(path, "Blog", "Plain-language posts on culture, mental health and resilience from the IMRC community.", head + body, translated=False,
+                      lang_notice=True, scripts=BLOG_SCRIPTS, body_attrs=' data-blog="list"', crumbs=[("Home", "/"), ("Blog", path)])
 
 
 def blog_dashboard():
