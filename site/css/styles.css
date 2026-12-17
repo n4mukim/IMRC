@@ -598,3 +598,9 @@ em.plain{font-style:normal;border:0;background:none;padding:0;color:var(--forest
 .stats{padding-top:0;padding-bottom:var(--gap)}
 .crisisbar{gap:.35em}
 @media(min-width:700px){.crisisbar .ic{margin-right:0}}
+
+/* no urgent-help bar above the header any more: page headings use the same offsets as the home hero */
+:root{--cb:0px}
+.page-hero{margin-top:24px;min-height:max(420px,calc(100svh - 97px))}
+@media(max-width:860px){.page-hero{margin-top:22px;min-height:max(420px,calc(100svh - 95px))}}
+.foot-crisis a{color:#fff;text-underline-offset:3px}
