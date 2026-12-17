@@ -40,7 +40,6 @@ def _blog_page(path, title, desc, h1, lead, body, mode, pos="img2:50% 50%"):
 def blog():
     path = "/blog/"
     body = f'''<section class="section-tight"><div class="wrap"><div id="blog-demo" class="notice" hidden></div>
-<div class="btn-row" id="blog-auth" style="justify-content:flex-end"><a id="blog-signin-link" class="btn btn-line btn-sm" href="#blog-signin-wrap"><span>Sign in</span><span class="arr-wrap">{icon("arrow-right", "arr")}</span></a><button type="button" id="blog-signout-top" class="btn btn-line btn-sm" data-signout hidden><span>Sign out</span><span class="arr-wrap">{icon("arrow-right", "arr")}</span></button></div>
 <p id="blog-pending" hidden>Your account is signed in but is not set up to write yet. Please contact IMRC.</p>
 <div id="blog-signin-wrap" class="card card-sage" hidden style="max-width:460px;margin:1rem 0 0 auto"><form id="blog-signin" class="form" novalidate>
 <p class="small" style="margin:0"><strong>Sign in</strong></p>
@@ -72,7 +71,8 @@ def blog():
 <div id="blog-pager" class="pager" hidden></div>
 
 </div></section>'''
-    head = '<section class="plain-head"><div class="wrap"><h1>The IMRC <em>blog</em></h1></div></section>'
+    head = f'''<section class="plain-head"><div class="wrap plain-head-row"><h1>The IMRC <em>blog</em></h1>
+<div class="btn-row" id="blog-auth"><a id="blog-signin-link" class="btn btn-line btn-sm" href="#blog-signin-wrap"><span>Sign in</span><span class="arr-wrap">{icon("arrow-right", "arr")}</span></a><button type="button" id="blog-signout-top" class="btn btn-line btn-sm" data-signout hidden><span>Sign out</span><span class="arr-wrap">{icon("arrow-right", "arr")}</span></button></div></div></section>'''
     return path, page(path, "Blog", "Plain-language posts on culture, mental health and resilience from the IMRC community.", head + body, translated=False,
                       lang_notice=True, scripts=BLOG_SCRIPTS, body_attrs=' data-blog="list"', crumbs=[("Home", "/"), ("Blog", path)])
 
