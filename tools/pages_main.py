@@ -283,7 +283,6 @@ def find_care():
 <div><span class="tag">{t("Registered Psychotherapist · Founder & Clinical Director", "공인 심리치료사 · 설립자 · 임상 디렉터", "公認心理療法士・創設者・臨床ディレクター")}</span>
 <h3 id="emma-name">Emma Lim, RP, MPS</h3>
 <dl class="defs">
-<dt>{t("Registration", "등록 정보", "登録情報")}</dt><dd>{t("CRPO #008377 · listed on the register as Eun Lim (Emma Lim)", "CRPO #008377 · 등록 명부 표기: Eun Lim (Emma Lim)", "CRPO #008377・登録簿での名義：Eun Lim（Emma Lim）")}</dd>
 <dt>{t("Languages", "상담 언어", "対応言語")}</dt><dd><span lang="en">English</span> · <span lang="ko">한국어</span> · <span lang="ja">日本語</span></dd>
 <dt>{t("Areas of focus", "중점 분야", "重点分野")}</dt><dd>{t("Trauma and PTSD, attachment, anxiety, depression, grief and loss, relationship distress, life transitions, spiritual and existential concerns", "트라우마와 PTSD, 애착, 불안, 우울, 상실과 애도, 관계의 어려움, 삶의 전환기, 영적·실존적 고민", "トラウマとPTSD、愛着、不安、うつ、喪失と悲嘆、人間関係の悩み、人生の転機、スピリチュアルで実存的な悩み")}</dd>
 <dt>{t("Approaches", "접근법", "アプローチ")}</dt><dd><ul class="cert" style="margin:0">{cred_html}</ul></dd>
@@ -418,9 +417,7 @@ def author():
      "Emma は公認心理療法士（RP）であり認定臨床スーパーバイザーで、30年以上の臨床経験があります。韓国、日本、イギリス、カナダで暮らした経験から、異文化的で反抑圧的、そしてマインドフルな視点で書いています。記事には臨床家としての視点を込め、クライアントの情報は含めません。")}</p>
 <dl class="defs">
 <dt>{t("Credentials", "자격", "資格")}</dt><dd>RP, MPS · {t("Registered Psychotherapist", "공인 심리치료사", "公認心理療法士")}</dd>
-<dt>CRPO</dt><dd>#008377 · {t("listed on the register as Eun Lim (Emma Lim)", "등록 명부 표기: Eun Lim (Emma Lim)", "登録簿での名義：Eun Lim（Emma Lim）")}</dd>
-<dt>{t("Languages", "사용 언어", "対応言語")}</dt><dd><span lang="en">English</span> · <span lang="ko">한국어</span> · <span lang="ja">日本語</span></dd>
-<dt>{t("Verify", "확인하기", "確認")}</dt><dd>{todo("[Add link to the CRPO public register]")} · {todo("[Add Psychology Today profile link]")}</dd></dl>
+<dt>{t("Languages", "사용 언어", "対応言語")}</dt><dd><span lang="en">English</span> · <span lang="ko">한국어</span> · <span lang="ja">日本語</span></dd></dl>
 <div class="btn-row">{btn(t("Read the blog", "블로그 읽기", "ブログを読む"), eu("/blog/"), "dark")}<a class="link-arrow" href="{u("/about/#founder")}">{t("About Emma", "Emma 소개", "Emma について")}{icon("arrow-right")}</a></div></div>
 </div></section>'''
     person = {"@context": "https://schema.org", "@type": "Person", "name": "Emma Lim", "jobTitle": "Registered Psychotherapist",
